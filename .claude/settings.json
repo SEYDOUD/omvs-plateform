@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"c:\\\\Codes\")",
+      "Read(//c/Codes/**)",
+      "Bash(mkdir \"c:\\\\Codes\\\\omvs-platform\")",
+      "Bash(mkdir \"c:\\\\Codes\\\\omvs-platform\\\\apps\")",
+      "Bash(mkdir \"c:\\\\Codes\\\\omvs-platform\\\\apps\\\\frontend\")",
+      "Bash(mkdir \"c:\\\\Codes\\\\omvs-platform\\\\apps\\\\api\")",
+      "Bash(mkdir \"c:\\\\Codes\\\\omvs-platform\\\\apps\\\\chatbot\")",
+      "Bash(Move-Item \"c:\\\\Codes\\\\omvs-platform\" \"c:\\\\Codes\\\\omvs\\\\omvs-platform\")",
+      "PowerShell(Move-Item \"c:\\\\Codes\\\\omvs-platform\" \"c:\\\\Codes\\\\omvs\\\\omvs-platform\")",
+      "PowerShell(robocopy \"c:\\\\Codes\\\\omvs-platform\" \"c:\\\\Codes\\\\omvs\\\\omvs-platform\" /E /MOVE /NFL /NDL /NJH /NJS)",
+      "PowerShell(robocopy \"c:\\\\Codes\\\\omvs-platform\" \"c:\\\\Codes\\\\omvs\\\\omvs-platform\" /E /NFL /NDL /NJH /NJS; Write-Host \"Copy done, exit: $LASTEXITCODE\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Codes\\omvs-platform"
+    ]
+  }
+}

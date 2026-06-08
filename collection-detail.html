@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photographies historiques — Collections OMVS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .photo-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .photo-item {
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: var(--border);
+      transition: transform var(--transition-md);
+    }
+    .photo-item:hover { transform: scale(1.02); }
+    .photo-item:hover .photo-overlay { opacity: 1; }
+    .photo-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-md);
+      color: #fff;
+      font-size: 1.5rem;
+    }
+    .photo-caption {
+      padding: 8px 10px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.8));
+      color: #fff;
+      font-size: .7rem;
+      transform: translateY(100%);
+      transition: transform var(--transition-md);
+    }
+    .photo-item:hover .photo-caption { transform: translateY(0); }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-content {
+      max-width: 80vw;
+      max-height: 70vh;
+      font-size: 8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,.05);
+      border-radius: var(--radius-lg);
+      width: 600px;
+      height: 450px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      transition: background var(--transition);
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,.25); }
+    @media (max-width: 768px) { .photo-grid { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/omvs-logo.svg" class="navbar-logo-img" alt="OMVS">
+      <div class="navbar-name">
+        <span class="title">OMVS</span>
+        <span class="subtitle">Plateforme Documentaire</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <a href="index.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        Accueil
+      </a>
+      <a href="catalogue.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Catalogue
+      </a>
+      <a href="collections.html" class="nav-link active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Collections
+      </a>
+      <a href="chatbot.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Chatbot IA
+      </a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Connexion</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div style="background:var(--surface);border-bottom:1px solid var(--border);padding:12px 0">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html" class="breadcrumb-item">Accueil</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="collections.html" class="breadcrumb-item">Collections</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-item active">Photographies historiques</span>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTION HEADER -->
+<div style="background:var(--bg);border-top:4px solid var(--primary);border-bottom:1px solid var(--border);padding:48px 0">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:var(--primary-light);color:var(--primary);border:1px solid rgba(26,92,52,.18);padding:5px 14px;border-radius:99px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Collection photos
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:900;margin-bottom:12px;color:var(--text)">Photographies historiques</h1>
+        <p style="color:var(--text-secondary);font-size:1rem;max-width:500px;line-height:1.6">
+          Archive photographique couvrant la construction des ouvrages, les missions de terrain,
+          les cérémonies officielles et la vie quotidienne au bord du fleuve Sénégal (1979–2020).
+        </p>
+        <div style="display:flex;gap:20px;margin-top:16px;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:6px;font-size:.875rem;color:var(--text-secondary)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <strong>2 840 photographies</strong>
+          </span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:.875rem;color:var(--text-secondary)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <strong>1979 – 2020</strong>
+          </span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:.875rem;color:var(--text-secondary)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            <strong>4 pays</strong>
+          </span>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button class="btn btn-outline" style="display:flex;align-items:center;gap:8px" onclick="showToast('Téléchargement de la collection...','info')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Télécharger la collection
+        </button>
+        <button class="btn btn-primary" style="display:flex;align-items:center;gap:8px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Interroger l'IA
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="section" style="padding-top:40px">
+  <div class="container">
+
+    <!-- Sub-albums tabs -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:28px;flex-wrap:wrap">
+      <button class="type-tab active">Toutes (2 840)</button>
+      <button class="type-tab">Construction ouvrages (1 240)</button>
+      <button class="type-tab">Fleuve et paysages (680)</button>
+      <button class="type-tab">Cérémonies officielles (420)</button>
+      <button class="type-tab">Vie agricole (340)</button>
+      <button class="type-tab">Biodiversité (160)</button>
+    </div>
+
+    <!-- Search & sort -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+      <div class="search-input-wrap" style="width:320px">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="form-input" placeholder="Rechercher dans les photos...">
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <select class="form-select" style="width:auto">
+          <option>Trier : Plus récents</option>
+          <option>Trier : Plus anciens</option>
+          <option>Trier : Titre A-Z</option>
+        </select>
+        <span style="font-size:.85rem;color:var(--text-muted)">Affichage : </span>
+        <button class="btn btn-icon btn-sm" style="background:var(--primary-light);color:var(--primary)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Photo grid -->
+    <div class="photo-grid">
+      <!-- 16 photo items -->
+      <div class="photo-item" onclick="openLightbox('🏗️','Construction barrage de Manantali, 1981')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#8B7355,#6B5B45)">🏗️</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Construction barrage Manantali · 1981</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🌊','Vue aérienne du fleuve Sénégal à Bakel')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#1A6B8A,#0B3D6B)">🌊</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Vue aérienne fleuve à Bakel · 1985</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🤝','Signature de la convention OMVS, Dakar 1972')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#2D3748,#4A5568)">🤝</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Signature convention OMVS · 1972</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('👨‍🌾','Périmètre irrigué dans la vallée')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#276749,#38A169)">👨‍🌾</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Périmètre irrigué · Delta · 1990</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('⚡','Salle des machines de Manantali')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#744210,#C05621)">⚡</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Salle des machines · Manantali · 1988</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🐠','Faune aquatique du fleuve Sénégal')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#1A5276,#2E86C1)">🐠</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Faune aquatique · Matam · 2005</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🚢','Navigation commerciale sur le fleuve')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#1B2631,#2C3E50)">🚢</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Navigation commerciale · 1992</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🌅','Coucher de soleil sur le fleuve Sénégal')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#922B21,#E74C3C,#F39C12)">🌅</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Coucher de soleil · Saint-Louis · 2010</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🏛️','Siège de l\'OMVS à Saint-Louis')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#154360,#1F618D)">🏛️</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Siège OMVS · Saint-Louis · 1978</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🌿','Mangroves du delta du fleuve')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#145A32,#1E8449)">🌿</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Mangroves du delta · 2015</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🎓','Conférence internationale bassin versant')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#4A235A,#7D3C98)">🎓</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Conférence internationale · Dakar · 2008</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🌾','Récoltes dans les périmètres irrigués')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#6E2F1A,#A04000)">🌾</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Récolte riz · Podor · 1995</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🏞️','Gorges du fleuve Sénégal au Mali')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#1A5276,#7FB3D3)">🏞️</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Gorges · Amont Manantali · 1980</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('👷','Ouvriers sur le chantier Diama')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#424949,#717D7E)">👷</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Chantier barrage Diama · 1984</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🦅','Oiseaux migrateurs parc Djoudj')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#0B5345,#0E6655)">🦅</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Oiseaux migrateurs · Djoudj · 2018</div>
+      </div>
+      <div class="photo-item" onclick="openLightbox('🤖','Installation station de mesure hydrologique')">
+        <div class="photo-bg" style="background:linear-gradient(135deg,#283747,#1A252F)">📡</div>
+        <div class="photo-overlay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        <div class="photo-caption">Station hydrologique · Bakel · 2000</div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+      <span style="font-size:.875rem;color:var(--text-muted)">Affichage 1–16 sur 2 840 photos</span>
+      <div class="pagination">
+        <button class="page-btn" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span style="color:var(--text-muted);padding:0 6px">...</span>
+        <button class="page-btn">178</button>
+        <button class="page-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="lightbox-content" id="lightbox-icon" style="font-size:6rem">📷</div>
+  <div style="color:#fff;text-align:center">
+    <div id="lightbox-caption" style="font-size:1rem;font-weight:700;margin-bottom:6px"></div>
+    <div style="color:rgba(255,255,255,.5);font-size:.85rem">Collection Photographies historiques · OMVS Archives</div>
+  </div>
+  <div style="display:flex;gap:16px;margin-top:8px">
+    <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;gap:6px" onclick="showToast('Téléchargement...','success')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Télécharger HD
+    </button>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;gap:6px" onclick="showToast('Lien copié','success')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Partager
+    </button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 OMVS — Collections Digitales</span>
+      <a href="collections.html" style="color:rgba(255,255,255,.5)">← Toutes les collections</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/chatbot-bubble.js"></script>
+<script>
+function openLightbox(icon, caption) {
+  document.getElementById('lightbox-icon').textContent = icon;
+  document.getElementById('lightbox-caption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (!e || e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+document.querySelectorAll('.type-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.type-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

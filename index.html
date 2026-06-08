@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMVS — Plateforme Documentaire Unifiée</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/omvs-logo.svg" class="navbar-logo-img" alt="OMVS">
+      <div class="navbar-name">
+        <span class="title">OMVS</span>
+        <span class="subtitle">Plateforme Documentaire</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <a href="index.html" class="nav-link active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        Accueil
+      </a>
+      <a href="catalogue.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Catalogue
+      </a>
+      <a href="collections.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Collections
+      </a>
+      <a href="chatbot.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Chatbot IA
+      </a>
+    </div>
+    <div class="navbar-search">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="form-input" placeholder="Rechercher dans 13 550 documents...">
+      </div>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Connexion</a>
+      <a href="admin/dashboard.html" class="btn btn-sm" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);">Admin</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" class="nav-link active">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    Accueil
+  </a>
+  <a href="catalogue.html" class="nav-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    Catalogue
+  </a>
+  <a href="collections.html" class="nav-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Collections
+  </a>
+  <a href="chatbot.html" class="nav-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Chatbot IA
+  </a>
+  <div style="margin-top:16px;display:flex;gap:10px;padding:0 16px;">
+    <a href="login.html" class="btn btn-outline w-full">Connexion</a>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Plateforme officielle OMVS — Centre de Documentation et des Archives
+      </div>
+      <h1 class="hero-title">
+        La Mémoire du<br>
+        <span>Fleuve Sénégal</span>
+      </h1>
+      <p class="hero-subtitle">
+        Accédez à 13 550 documents, 17 collections patrimoniales et un chatbot intelligent
+        pour explorer les archives de l'Organisation pour la Mise en Valeur du fleuve Sénégal.
+      </p>
+      <div class="hero-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="flex-shrink:0;margin-left:8px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Ex : barrage Manantali, stress hydrique, convention 1972...">
+        <a href="catalogue.html" class="btn" style="background:var(--accent);color:#fff">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Rechercher
+        </a>
+      </div>
+      <div class="hero-actions">
+        <a href="collections.html" class="hero-action-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Voir les collections
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <span style="color:var(--border-dark)">·</span>
+        <a href="chatbot.html" class="hero-action-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Essayer le Chatbot IA
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stat-item">
+      <div class="stat-icon-sm" style="background:var(--accent-light)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="value" data-count="13550">13 550</div>
+        <div class="label">Documents indexés</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-sm" style="background:var(--primary-light)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="value" data-count="17">17</div>
+        <div class="label">Collections thématiques</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-sm" style="background:var(--success-light)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="value" data-count="183000">183 000</div>
+        <div class="label">Vues par mois</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-sm" style="background:#FEF3C7">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="value">1</div>
+        <div class="label">Chatbot RAG intelligent</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="section" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Fonctionnalités</span>
+      <h2 class="section-title">Une plateforme, tous les services</h2>
+      <p class="section-desc">
+        De la recherche documentaire à l'intelligence artificielle, découvrez tous les outils
+        mis à votre disposition par l'OMVS.
+      </p>
+    </div>
+    <div class="features-grid">
+      <a href="catalogue.html" class="feature-card">
+        <div class="feature-icon" style="background:var(--accent-light)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <h3 class="feature-title">Catalogue Resoludoc</h3>
+        <p class="feature-desc">
+          13 550 documents indexés avec moteur de recherche full-text, filtres avancés,
+          opérateurs booléens et téléchargement PDF direct.
+        </p>
+        <span class="feature-link">
+          Accéder au catalogue
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+      <a href="collections.html" class="feature-card">
+        <div class="feature-icon" style="background:var(--primary-light)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.75"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="17" y1="7" x2="22" y2="7"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="2" y1="17" x2="7" y2="17"/></svg>
+        </div>
+        <h3 class="feature-title">Collections Digitales</h3>
+        <p class="feature-desc">
+          17 collections patrimoniales : discours historiques, photographies, vidéos,
+          cartes, conventions et magazines (1979–2002).
+        </p>
+        <span class="feature-link">
+          Explorer les collections
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+      <a href="chatbot.html" class="feature-card">
+        <div class="feature-icon" style="background:var(--success-light)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="1.75"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+        </div>
+        <h3 class="feature-title">Chatbot RAG Intelligent</h3>
+        <p class="feature-desc">
+          Posez des questions en langage naturel. L'IA lit les documents OMVS
+          et répond avec des sources précises et des citations vérifiables.
+        </p>
+        <span class="feature-link">
+          Lancer le chatbot
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+      <a href="admin/dashboard.html" class="feature-card">
+        <div class="feature-icon" style="background:#FEF3C7">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.75"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3 class="feature-title">Dashboard Analytique</h3>
+        <p class="feature-desc">
+          Statistiques temps réel, graphiques de consultation, top documents,
+          rapports exportables et monitoring des services.
+        </p>
+        <span class="feature-link">
+          Voir le dashboard
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── RECENT DOCUMENTS ── -->
+<section class="section" style="background:var(--surface)">
+  <div class="container">
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <span class="section-eyebrow" style="display:block;text-align:left;margin-bottom:8px">Base Resoludoc</span>
+        <h2 style="font-size:1.75rem;font-weight:800;color:var(--text)">Documents récents</h2>
+      </div>
+      <a href="catalogue.html" class="btn btn-outline">
+        Voir tout le catalogue
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="doc-list">
+      <a href="document-detail.html" class="doc-item">
+        <div class="doc-type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="doc-info">
+          <div class="doc-title">Rapport annuel sur la gestion des ressources en eau du bassin du fleuve Sénégal 2024</div>
+          <div class="doc-meta">
+            <span>2024</span>
+            <span>Rapport</span>
+            <span>Français</span>
+            <span>OMVS / DGRE</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <span class="badge badge-primary">Rapport</span>
+          <button class="btn btn-sm btn-outline" data-download>Télécharger</button>
+        </div>
+      </a>
+      <a href="document-detail.html" class="doc-item">
+        <div class="doc-type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="doc-info">
+          <div class="doc-title">Étude d'impact environnemental et social du projet hydroélectrique de Gouina</div>
+          <div class="doc-meta">
+            <span>2023</span>
+            <span>Étude EIES</span>
+            <span>Français / Anglais</span>
+            <span>Cabinet SOFRECO</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <span class="badge badge-success">Étude</span>
+          <button class="btn btn-sm btn-outline" data-download>Télécharger</button>
+        </div>
+      </a>
+      <a href="document-detail.html" class="doc-item">
+        <div class="doc-type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16"/><path d="M4 22a2 2 0 01-2-2V4a2 2 0 012-2"/><line x1="12" y1="6" x2="16" y2="6"/><line x1="12" y1="10" x2="16" y2="10"/><line x1="12" y1="14" x2="16" y2="14"/></svg>
+        </div>
+        <div class="doc-info">
+          <div class="doc-title">Newsletter OMVS — Bulletin d'information trimestriel n°47 — Octobre 2023</div>
+          <div class="doc-meta">
+            <span>Oct. 2023</span>
+            <span>Newsletter</span>
+            <span>Français</span>
+            <span>CDA OMVS</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <span class="badge badge-info">Newsletter</span>
+          <button class="btn btn-sm btn-outline" data-download>Télécharger</button>
+        </div>
+      </a>
+      <a href="document-detail.html" class="doc-item">
+        <div class="doc-type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        </div>
+        <div class="doc-info">
+          <div class="doc-title">Atlas hydrologique du fleuve Sénégal — Cartographie des zones inondables 2022</div>
+          <div class="doc-meta">
+            <span>2022</span>
+            <span>Atlas</span>
+            <span>Français</span>
+            <span>OMVS / IRD</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <span class="badge badge-warning">Cartographie</span>
+          <button class="btn btn-sm btn-outline" data-download>Télécharger</button>
+        </div>
+      </a>
+      <a href="document-detail.html" class="doc-item">
+        <div class="doc-type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 7 4 7"/><polyline points="20 17 4 17"/><path d="M16 3l-4 4-4-4M8 21l4-4 4 4"/></svg>
+        </div>
+        <div class="doc-info">
+          <div class="doc-title">Convention relative au statut juridique des ouvrages communs de l'OMVS — Texte consolidé</div>
+          <div class="doc-meta">
+            <span>1978 (rév. 2021)</span>
+            <span>Convention</span>
+            <span>Français</span>
+            <span>OMVS</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <span class="badge badge-accent">Convention</span>
+          <button class="btn btn-sm btn-outline" data-download>Télécharger</button>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── COLLECTIONS PREVIEW ── -->
+<section class="section" style="background:var(--bg)">
+  <div class="container">
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <span class="section-eyebrow" style="display:block;text-align:left;margin-bottom:8px">Patrimoine</span>
+        <h2 style="font-size:1.75rem;font-weight:800;color:var(--text)">Collections digitales</h2>
+      </div>
+      <a href="collections.html" class="btn btn-outline">
+        Toutes les collections
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="collections-grid">
+      <a href="collection-detail.html" class="collection-card">
+        <div class="collection-card-bg" style="background:linear-gradient(135deg,#0B3D6B,#0077B6);display:flex;align-items:center;justify-content:center">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+        </div>
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-content">
+          <div class="collection-card-title">Discours et Allocutions</div>
+          <div class="collection-card-count">147 documents · 1972 – 2024</div>
+        </div>
+      </a>
+      <a href="collection-detail.html" class="collection-card">
+        <div class="collection-card-bg" style="background:linear-gradient(135deg,#2D4A22,#4A8C30);display:flex;align-items:center;justify-content:center">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-content">
+          <div class="collection-card-title">Photographies historiques</div>
+          <div class="collection-card-count">2 840 photos · 1979 – 2020</div>
+        </div>
+      </a>
+      <a href="collection-detail.html" class="collection-card">
+        <div class="collection-card-bg" style="background:linear-gradient(135deg,#3D1A6B,#7C3AED);display:flex;align-items:center;justify-content:center">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+        </div>
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-content">
+          <div class="collection-card-title">Vidéos et documentaires</div>
+          <div class="collection-card-count">89 vidéos · 1985 – 2022</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHATBOT CTA ── -->
+<section class="section" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container" style="text-align:center">
+    <div style="width:64px;height:64px;margin:0 auto 16px;background:var(--accent-light);border-radius:50%;display:flex;align-items:center;justify-content:center">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+    </div>
+    <span class="section-eyebrow">Intelligence Artificielle</span>
+    <h2 style="font-size:2rem;font-weight:800;color:var(--text);margin:12px 0 16px">
+      Posez vos questions au Chatbot OMVS
+    </h2>
+    <p style="color:var(--text-secondary);font-size:1rem;max-width:500px;margin:0 auto 32px;line-height:1.7">
+      Notre IA lit tous les documents de la plateforme et répond avec précision
+      en citant ses sources. Disponible 24h/24.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="chatbot.html" class="btn btn-primary btn-lg" style="display:flex;align-items:center;gap:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Lancer le Chatbot
+      </a>
+      <a href="catalogue.html" class="btn btn-outline btn-lg" style="display:flex;align-items:center;gap:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Parcourir le catalogue
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div>
+          <div class="navbar-brand footer-brand" style="margin-bottom:16px">
+            <img src="assets/omvs-logo.svg" class="navbar-logo-img" alt="OMVS" style="filter:brightness(0) invert(1);opacity:.9">
+            <div class="navbar-name">
+              <span class="title" style="color:#fff">OMVS</span>
+              <span class="subtitle">Plateforme Documentaire</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Centre de Documentation et des Archives de l'Organisation pour la Mise en Valeur
+            du fleuve Sénégal. Patrimoine documentaire de 4 pays : Sénégal, Mali, Mauritanie, Guinée.
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Ressources</div>
+          <div class="footer-links">
+            <a href="catalogue.html" class="footer-link">Catalogue Resoludoc</a>
+            <a href="collections.html" class="footer-link">Collections digitales</a>
+            <a href="chatbot.html" class="footer-link">Chatbot IA</a>
+            <a href="#" class="footer-link">API publique</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Organisation</div>
+          <div class="footer-links">
+            <a href="#" class="footer-link">À propos de l'OMVS</a>
+            <a href="#" class="footer-link">Pays membres</a>
+            <a href="#" class="footer-link">Ouvrages communs</a>
+            <a href="#" class="footer-link">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Plateforme</div>
+          <div class="footer-links">
+            <a href="login.html" class="footer-link">Connexion</a>
+            <a href="admin/dashboard.html" class="footer-link">Administration</a>
+            <a href="#" class="footer-link">Mentions légales</a>
+            <a href="#" class="footer-link">Accessibilité</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 OMVS — Organisation pour la Mise en Valeur du fleuve Sénégal</span>
+      <span>Plateforme Unifiée v1.0 · Dakar, Sénégal</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/chatbot-bubble.js"></script>
+</body>
+</html>

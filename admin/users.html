@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utilisateurs — Admin OMVS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/omvs-logo.svg" class="navbar-logo-img" alt="OMVS" style="width:32px;height:38px">
+        <div class="navbar-name">
+          <span class="title" style="font-size:.9rem">OMVS Admin</span>
+          <span class="subtitle">Panneau de contrôle</span>
+        </div>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Général</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Tableau de bord
+      </a>
+      <div class="sidebar-section">Contenu</div>
+      <a href="documents.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Documents
+      </a>
+      <a href="migration.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg>
+        Migration WordPress
+      </a>
+      <div class="sidebar-section">Utilisateurs</div>
+      <a href="users.html" class="sidebar-link active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Utilisateurs
+        <span class="badge badge-gray" style="margin-left:auto">24</span>
+      </a>
+      <div class="sidebar-section">Système</div>
+      <a href="system.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Santé système
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="navbar-avatar">AD</div>
+        <div style="flex:1;min-width:0">
+          <div class="sidebar-user-name">Admin OMVS</div>
+          <div class="sidebar-user-role">Administrateur</div>
+        </div>
+        <a href="../login.html" style="color:rgba(255,255,255,.4)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="admin-content">
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <button class="btn btn-ghost btn-icon" id="sidebar-toggle" style="color:var(--text-secondary)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <a href="dashboard.html" class="breadcrumb-item">Admin</a>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">Utilisateurs</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" data-modal="add-user-modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nouvel utilisateur
+      </button>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-header">
+        <h1 class="page-title">Gestion des utilisateurs</h1>
+        <p class="page-subtitle">24 comptes · 3 rôles : Administrateur, Documentaliste, Public</p>
+      </div>
+
+      <!-- Role stats -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+        <div style="background:var(--primary);border-radius:var(--radius-md);padding:20px;color:#fff">
+          <div style="font-size:2rem;font-weight:800">3</div>
+          <div style="font-size:.875rem;opacity:.85;margin-top:4px;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Administrateurs</div>
+          <div style="font-size:.75rem;opacity:.6;margin-top:2px">Accès complet</div>
+        </div>
+        <div style="background:var(--success);border-radius:var(--radius-md);padding:20px;color:#fff">
+          <div style="font-size:2rem;font-weight:800">8</div>
+          <div style="font-size:.875rem;opacity:.85;margin-top:4px;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg> Documentalistes</div>
+          <div style="font-size:.75rem;opacity:.6;margin-top:2px">Gestion des contenus</div>
+        </div>
+        <div style="background:var(--accent);border-radius:var(--radius-md);padding:20px;color:#fff">
+          <div style="font-size:2rem;font-weight:800">13</div>
+          <div style="font-size:.875rem;opacity:.85;margin-top:4px;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Utilisateurs publics</div>
+          <div style="font-size:.75rem;opacity:.6;margin-top:2px">Consultation uniquement</div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div style="display:flex;gap:12px;margin-bottom:20px">
+        <div class="search-input-wrap" style="flex:1;max-width:400px">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" class="form-input" placeholder="Rechercher un utilisateur..." oninput="filterUsers(this.value)">
+        </div>
+        <select class="form-select" style="width:160px">
+          <option>Tous les rôles</option>
+          <option>Administrateur</option>
+          <option>Documentaliste</option>
+          <option>Public</option>
+        </select>
+        <select class="form-select" style="width:140px">
+          <option>Tous statuts</option>
+          <option>Actif</option>
+          <option>Inactif</option>
+        </select>
+      </div>
+
+      <!-- Users table -->
+      <div class="card">
+        <div class="table-wrap">
+          <table class="table" id="users-table">
+            <thead>
+              <tr>
+                <th>Utilisateur</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Statut</th>
+                <th>Dernière connexion</th>
+                <th>Docs ajoutés</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;flex-shrink:0">AD</div>
+                    <div>
+                      <div style="font-weight:700;font-size:.875rem">Amadou Diallo</div>
+                      <div style="font-size:.75rem;color:var(--text-muted)">Dakar, Sénégal</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:.85rem">admin@omvs.org</td>
+                <td><span class="badge" style="background:#FEF3C7;color:#92400E;display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Admin</span></td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td style="font-size:.8rem;color:var(--text-secondary)">Il y a 3 min</td>
+                <td style="font-size:.85rem">—</td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Profil admin — non modifiable','warning')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;flex-shrink:0">FK</div>
+                    <div>
+                      <div style="font-weight:700;font-size:.875rem">Fatou Kouyaté</div>
+                      <div style="font-size:.75rem;color:var(--text-muted)">Saint-Louis, Sénégal</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:.85rem">f.kouyate@omvs.org</td>
+                <td><span class="badge badge-success" style="display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg> Documentaliste</span></td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td style="font-size:.8rem;color:var(--text-secondary)">Aujourd'hui 09h47</td>
+                <td style="font-size:.85rem;font-weight:600">127</td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="openEditUser('Fatou Kouyaté')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Accès désactivé','warning')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé (démo)','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;flex-shrink:0">OB</div>
+                    <div>
+                      <div style="font-weight:700;font-size:.875rem">Oumar Bah</div>
+                      <div style="font-size:.75rem;color:var(--text-muted)">Conakry, Guinée</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:.85rem">o.bah@omvs.org</td>
+                <td><span class="badge badge-success" style="display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg> Documentaliste</span></td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td style="font-size:.8rem;color:var(--text-secondary)">Hier 16h12</td>
+                <td style="font-size:.85rem;font-weight:600">84</td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="openEditUser('Oumar Bah')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Accès désactivé','warning')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé (démo)','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;flex-shrink:0">MT</div>
+                    <div>
+                      <div style="font-weight:700;font-size:.875rem">Mariam Traoré</div>
+                      <div style="font-size:.75rem;color:var(--text-muted)">Bamako, Mali</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:.85rem">m.traore@omvs.org</td>
+                <td><span class="badge badge-info" style="display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Public</span></td>
+                <td><span class="badge badge-success">Actif</span></td>
+                <td style="font-size:.8rem;color:var(--text-secondary)">Il y a 2 jours</td>
+                <td style="font-size:.85rem">—</td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="openEditUser('Mariam Traoré')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Accès désactivé','warning')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé (démo)','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--warning);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;flex-shrink:0">AK</div>
+                    <div>
+                      <div style="font-weight:700;font-size:.875rem">Abderrahmane Konaté</div>
+                      <div style="font-size:.75rem;color:var(--text-muted)">Nouakchott, Mauritanie</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:.85rem">a.konate@ext.omvs.org</td>
+                <td><span class="badge badge-info" style="display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Public</span></td>
+                <td><span class="badge badge-gray">Inactif</span></td>
+                <td style="font-size:.8rem;color:var(--text-muted)">Il y a 14 jours</td>
+                <td style="font-size:.85rem">—</td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="openEditUser('Abderrahmane Konaté')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Compte réactivé','success')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé (démo)','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:.875rem;color:var(--text-muted)">Affichage 1–5 sur 24 utilisateurs</span>
+          <div class="pagination">
+            <button class="page-btn" disabled>←</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">→</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD USER MODAL -->
+<div class="modal-overlay" id="add-user-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Créer un utilisateur</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" data-close-modal><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group">
+            <label class="form-label">Prénom *</label>
+            <input type="text" class="form-input" placeholder="Prénom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom *</label>
+            <input type="text" class="form-input" placeholder="Nom de famille">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Adresse e-mail *</label>
+          <input type="email" class="form-input" placeholder="utilisateur@omvs.org">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rôle *</label>
+          <select class="form-select">
+            <option>Public — Consultation uniquement</option>
+            <option>Documentaliste — Gestion des contenus</option>
+            <option>Administrateur — Accès complet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pays / Localisation</label>
+          <select class="form-select">
+            <option>Sénégal</option>
+            <option>Mali</option>
+            <option>Mauritanie</option>
+            <option>Guinée</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <label class="form-checkbox">
+          <input type="checkbox" checked>
+          <span>Envoyer un email d'invitation avec lien d'activation</span>
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close-modal>Annuler</button>
+      <button class="btn btn-primary" onclick="showToast('Utilisateur créé ! Email envoyé.','success');document.getElementById('add-user-modal').classList.remove('open')">
+        ✓ Créer l'utilisateur
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+function filterUsers(val) {
+  document.querySelectorAll('#users-tbody tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val.toLowerCase()) || !val ? '' : 'none';
+  });
+}
+function openEditUser(name) {
+  showToast(`Édition de ${name}...`, 'info');
+}
+</script>
+</body>
+</html>

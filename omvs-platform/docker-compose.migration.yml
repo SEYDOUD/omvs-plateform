@@ -1,0 +1,64 @@
+version: '3.9'
+
+networks:
+  data:
+    driver: bridge
+  storage:
+    driver: bridge
+
+services:
+  migration:
+    build:
+      context: ./migration
+      dockerfile: Dockerfile
+    container_name: omvs-migration
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./migration:/app
+      - ./migration/logs:/app/logs
+    networks:
+      - data
+      - storage
+    depends_on:
+      - mongodb
+      - elasticsearch
+      - qdrant
+      - minio
+
+  mongodb:
+    image: mongo:7
+    container_name: omvs-migration-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB}
+    networks:
+      - data
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: omvs-migration-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    networks:
+      - data
+
+  qdrant:
+    image: qdrant/qdrant:v1.9.1
+    container_name: omvs-migration-qdrant
+    networks:
+      - data
+
+  minio:
+    image: minio/minio:latest
+    container_name: omvs-migration-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
+    networks:
+      - storage

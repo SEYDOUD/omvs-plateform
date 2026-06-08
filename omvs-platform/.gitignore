@@ -1,0 +1,35 @@
+# Env
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+apps/frontend/.next/
+apps/frontend/out/
+
+# NestJS build
+apps/api/dist/
+apps/chatbot/dist/
+
+# Python
+migration/__pycache__/
+migration/*.pyc
+migration/venv/
+migration/.venv/
+
+# Docker volumes (local dev)
+.docker-data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

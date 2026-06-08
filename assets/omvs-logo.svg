@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" role="img" aria-label="OMVS Logo">
+  <defs>
+    <!-- Top-left: lime/yellow-green -->
+    <linearGradient id="g-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4E84A"/>
+      <stop offset="100%" stop-color="#8BC34A"/>
+    </linearGradient>
+    <!-- Top-right: medium green -->
+    <linearGradient id="g-tr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <!-- Bottom-left: dark forest green -->
+    <linearGradient id="g-bl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#388E3C"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <!-- Bottom-right: yellow-green -->
+    <linearGradient id="g-br" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9CCC65"/>
+      <stop offset="100%" stop-color="#558B2F"/>
+    </linearGradient>
+    <!-- Clip the arc to the square region -->
+    <clipPath id="square-clip">
+      <rect x="6" y="6" width="208" height="208" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- 4 quadrant squares with small gap -->
+  <rect x="6"   y="6"   width="100" height="100" rx="10" fill="url(#g-tl)"/>
+  <rect x="114" y="6"   width="100" height="100" rx="10" fill="url(#g-tr)"/>
+  <rect x="6"   y="114" width="100" height="100" rx="10" fill="url(#g-bl)"/>
+  <rect x="114" y="114" width="100" height="100" rx="10" fill="url(#g-br)"/>
+
+  <!-- Blue arc wave sweeping across the logo -->
+  <path
+    d="M 2,155 C 30,80 80,55 110,70 C 140,85 170,95 218,40"
+    fill="none"
+    stroke="#1558A8"
+    stroke-width="22"
+    stroke-linecap="round"
+    clip-path="url(#square-clip)"
+  />
+  <!-- Lighter highlight on arc -->
+  <path
+    d="M 2,155 C 30,80 80,55 110,70 C 140,85 170,95 218,40"
+    fill="none"
+    stroke="rgba(255,255,255,.18)"
+    stroke-width="8"
+    stroke-linecap="round"
+    clip-path="url(#square-clip)"
+  />
+
+  <!-- OMVS text -->
+  <text
+    x="110" y="238"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="38"
+    font-weight="900"
+    letter-spacing="2"
+    fill="#1558A8"
+  >OMVS</text>
+</svg>

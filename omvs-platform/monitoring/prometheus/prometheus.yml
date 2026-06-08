@@ -1,0 +1,33 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'omvs-monitor'
+
+scrape_configs:
+  - job_name: 'omvs-api'
+    static_configs:
+      - targets: ['nestjs-api:4000']
+    metrics_path: '/metrics'
+
+  - job_name: 'omvs-chatbot'
+    static_configs:
+      - targets: ['chatbot:4001']
+    metrics_path: '/metrics'
+
+  - job_name: 'mongodb'
+    static_configs:
+      - targets: ['mongodb:27017']
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+
+  - job_name: 'elasticsearch'
+    static_configs:
+      - targets: ['elasticsearch:9200']
+    metrics_path: '/_prometheus/metrics'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

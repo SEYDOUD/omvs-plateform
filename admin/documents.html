@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents — Admin OMVS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/omvs-logo.svg" class="navbar-logo-img" alt="OMVS" style="width:32px;height:38px">
+        <div class="navbar-name">
+          <span class="title" style="font-size:.9rem">OMVS Admin</span>
+          <span class="subtitle">Panneau de contrôle</span>
+        </div>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Général</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Tableau de bord
+      </a>
+      <div class="sidebar-section">Contenu</div>
+      <a href="documents.html" class="sidebar-link active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Documents
+        <span class="badge badge-gray" style="margin-left:auto">13 550</span>
+      </a>
+      <a href="migration.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        Migration WordPress
+      </a>
+      <div class="sidebar-section">Utilisateurs</div>
+      <a href="users.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Utilisateurs
+      </a>
+      <div class="sidebar-section">Système</div>
+      <a href="system.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Santé système
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="navbar-avatar">AD</div>
+        <div style="flex:1;min-width:0">
+          <div class="sidebar-user-name">Admin OMVS</div>
+          <div class="sidebar-user-role">Administrateur</div>
+        </div>
+        <a href="../login.html" style="color:rgba(255,255,255,.4)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="admin-content">
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <button class="btn btn-ghost btn-icon" id="sidebar-toggle" style="color:var(--text-secondary)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <a href="dashboard.html" class="breadcrumb-item">Admin</a>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">Documents</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="btn btn-primary btn-sm" data-modal="add-doc-modal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter un document
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-header">
+        <h1 class="page-title">Gestion des documents</h1>
+        <p class="page-subtitle">13 550 documents indexés · Elasticsearch + MongoDB + Qdrant RAG</p>
+      </div>
+
+      <!-- Quick stats -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+          <div style="font-size:1.4rem;font-weight:800;color:var(--text)">13 550</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Total</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+          <div style="font-size:1.4rem;font-weight:800;color:var(--success)">13 503</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Publiés</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+          <div style="font-size:1.4rem;font-weight:800;color:var(--warning)">47</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Brouillons</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+          <div style="font-size:1.4rem;font-weight:800;color:var(--accent)">13 247</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Avec PDF</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center">
+          <div style="font-size:1.4rem;font-weight:800;color:var(--primary)">12 891</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">Indexés RAG</div>
+        </div>
+      </div>
+
+      <!-- Search & filters -->
+      <div class="card" style="margin-bottom:24px">
+        <div class="card-body" style="padding:16px 20px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div class="search-input-wrap" style="flex:1;min-width:240px">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" class="form-input" placeholder="Rechercher par titre, cote, auteur..." oninput="filterDocs(this.value)">
+            </div>
+            <select class="form-select" style="width:160px" onchange="showToast('Filtre appliqué','info')">
+              <option>Tous les types</option>
+              <option>Rapport</option>
+              <option>Article</option>
+              <option>Convention</option>
+              <option>Étude</option>
+              <option>Cartographie</option>
+            </select>
+            <select class="form-select" style="width:140px">
+              <option>Toutes langues</option>
+              <option>Français</option>
+              <option>Anglais</option>
+              <option>Bilingue</option>
+            </select>
+            <select class="form-select" style="width:140px">
+              <option>Tous statuts</option>
+              <option>Publié</option>
+              <option>Brouillon</option>
+              <option>Sans PDF</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Export CSV en cours...','info')">
+              ⬇ Export CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bulk actions bar (shown when items selected) -->
+      <div id="bulk-bar" style="display:none;background:var(--primary-light);border:1px solid rgba(11,61,107,.15);border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:.875rem;font-weight:600;color:var(--primary)">3 documents sélectionnés</span>
+        <button class="btn btn-sm btn-outline" onclick="showToast('3 docs publiés','success')">✓ Publier</button>
+        <button class="btn btn-sm btn-outline" onclick="showToast('3 docs dépubliés','warning')">— Dépublier</button>
+        <button class="btn btn-sm btn-danger" style="display:flex;align-items:center;gap:6px" onclick="showToast('Suppression annulée (démo)','error')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg> Supprimer</button>
+        <button class="btn btn-sm btn-ghost" style="display:flex;align-items:center;gap:6px" onclick="showToast('Réindexation lancée','info')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> Réindexer RAG</button>
+      </div>
+
+      <!-- Documents table -->
+      <div class="card">
+        <div class="table-wrap">
+          <table class="table" id="docs-table">
+            <thead>
+              <tr>
+                <th style="width:40px"><input type="checkbox" id="select-all" onchange="toggleAll(this)" style="accent-color:var(--primary)"></th>
+                <th>Cote / Titre</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Langue</th>
+                <th>Fichier</th>
+                <th>Statut</th>
+                <th>RAG</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="docs-tbody">
+              <tr>
+                <td><input type="checkbox" style="accent-color:var(--primary)" onchange="updateBulk()"></td>
+                <td>
+                  <div style="font-size:.875rem;font-weight:700;color:var(--text)">Rapport annuel ressources eau 2024</div>
+                  <div style="font-size:.75rem;color:var(--text-muted)">RES-15253 · OMVS/DGRE</div>
+                </td>
+                <td><span class="badge badge-primary">Rapport</span></td>
+                <td style="font-size:.85rem">Jan. 2024</td>
+                <td style="font-size:.85rem">🇫🇷 FR</td>
+                <td><span class="badge badge-success">PDF 2.4Mo</span></td>
+                <td><span class="badge badge-success">Publié</span></td>
+                <td><span class="badge badge-accent">✓ Indexé</span></td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <a href="../document-detail.html" class="btn btn-icon btn-sm btn-ghost" title="Voir">👁</a>
+                    <button class="btn btn-icon btn-sm btn-ghost" title="Éditer" onclick="showToast('Édition document...','info')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" title="Supprimer" onclick="showToast('Suppression annulée (démo)','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color:var(--primary)" onchange="updateBulk()"></td>
+                <td>
+                  <div style="font-size:.875rem;font-weight:700;color:var(--text)">Atlas hydrologique fleuve Sénégal 2020</div>
+                  <div style="font-size:.75rem;color:var(--text-muted)">RES-15102 · OMVS/IRD</div>
+                </td>
+                <td><span class="badge badge-warning">Cartographie</span></td>
+                <td style="font-size:.85rem">Mar. 2020</td>
+                <td style="font-size:.85rem">🇫🇷 FR</td>
+                <td><span class="badge badge-success">PDF 18.7Mo</span></td>
+                <td><span class="badge badge-success">Publié</span></td>
+                <td><span class="badge badge-accent">✓ Indexé</span></td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <a href="../document-detail.html" class="btn btn-icon btn-sm btn-ghost">👁</a>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Édition...','info')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color:var(--primary)" onchange="updateBulk()"></td>
+                <td>
+                  <div style="font-size:.875rem;font-weight:700;color:var(--text)">Convention OMVS — Dakar 1972</div>
+                  <div style="font-size:.75rem;color:var(--text-muted)">RES-00001 · États membres</div>
+                </td>
+                <td><span class="badge badge-accent">Convention</span></td>
+                <td style="font-size:.85rem">Mar. 1972</td>
+                <td style="font-size:.85rem">🇫🇷🇬🇧 FR/EN</td>
+                <td><span class="badge badge-success">PDF 0.8Mo</span></td>
+                <td><span class="badge badge-success">Publié</span></td>
+                <td><span class="badge badge-accent">✓ Indexé</span></td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <a href="../document-detail.html" class="btn btn-icon btn-sm btn-ghost">👁</a>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Édition...','info')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color:var(--primary)" onchange="updateBulk()"></td>
+                <td>
+                  <div style="font-size:.875rem;font-weight:700;color:var(--text)">EIES Barrage de Gouina — Rapport final</div>
+                  <div style="font-size:.75rem;color:var(--text-muted)">RES-14987 · Cabinet SOFRECO</div>
+                </td>
+                <td><span class="badge badge-success">Étude EIES</span></td>
+                <td style="font-size:.85rem">Jun. 2023</td>
+                <td style="font-size:.85rem">🇫🇷 FR</td>
+                <td><span class="badge badge-success">PDF 34.2Mo</span></td>
+                <td><span class="badge badge-success">Publié</span></td>
+                <td><span class="badge badge-warning">⏳ En cours</span></td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <a href="../document-detail.html" class="btn btn-icon btn-sm btn-ghost">👁</a>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Édition...','info')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color:var(--primary)" onchange="updateBulk()"></td>
+                <td>
+                  <div style="font-size:.875rem;font-weight:700;color:var(--text)">Newsletter OMVS n°47 — Octobre 2023</div>
+                  <div style="font-size:.75rem;color:var(--text-muted)">RES-15201 · CDA OMVS</div>
+                </td>
+                <td><span class="badge badge-info">Newsletter</span></td>
+                <td style="font-size:.85rem">Oct. 2023</td>
+                <td style="font-size:.85rem">🇫🇷 FR</td>
+                <td><span class="badge badge-success">PDF 1.2Mo</span></td>
+                <td><span class="badge badge-warning">Brouillon</span></td>
+                <td><span class="badge badge-gray">— Non indexé</span></td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <a href="../document-detail.html" class="btn btn-icon btn-sm btn-ghost">👁</a>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Édition...','info')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color:var(--primary)" onchange="updateBulk()"></td>
+                <td>
+                  <div style="font-size:.875rem;font-weight:700;color:var(--text)">Variabilité climatique bassin versant</div>
+                  <div style="font-size:.75rem;color:var(--text-muted)">RES-14456 · OMVS/CILSS</div>
+                </td>
+                <td><span class="badge badge-primary">Article</span></td>
+                <td style="font-size:.85rem">Déc. 2021</td>
+                <td style="font-size:.85rem">🇫🇷 FR</td>
+                <td><span class="badge badge-error">⚠ Sans PDF</span></td>
+                <td><span class="badge badge-success">Publié</span></td>
+                <td><span class="badge badge-gray">— Non indexé</span></td>
+                <td class="col-actions">
+                  <div style="display:flex;gap:4px;justify-content:flex-end">
+                    <a href="../document-detail.html" class="btn btn-icon btn-sm btn-ghost">👁</a>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Édition...','info')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg></button>
+                    <button class="btn btn-icon btn-sm btn-ghost" onclick="showToast('Annulé','error')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:.875rem;color:var(--text-muted)">Affichage 1–6 sur 13 550 · Page 1/2259</span>
+          <div class="pagination">
+            <button class="page-btn" disabled>←</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="color:var(--text-muted);padding:0 6px">...</span>
+            <button class="page-btn">2259</button>
+            <button class="page-btn">→</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD DOC MODAL -->
+<div class="modal-overlay" id="add-doc-modal">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-header">
+      <h2 style="font-size:1.1rem;font-weight:700">➕ Ajouter un document</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Titre du document *</label>
+          <input type="text" class="form-input" placeholder="Titre complet du document">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type de document *</label>
+          <select class="form-select">
+            <option>Rapport</option>
+            <option>Article</option>
+            <option>Convention</option>
+            <option>Étude</option>
+            <option>Cartographie</option>
+            <option>Newsletter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Langue</label>
+          <select class="form-select">
+            <option>Français</option>
+            <option>Anglais</option>
+            <option>Bilingue (FR/EN)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Auteurs</label>
+          <input type="text" class="form-input" placeholder="OMVS / Cabinet...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date d'édition</label>
+          <input type="date" class="form-input" value="2025-01-15">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Mots-clés (séparés par virgules)</label>
+          <input type="text" class="form-input" placeholder="eau, fleuve, irrigation, ODD...">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Fichier PDF</label>
+          <div style="border:2px dashed var(--border-dark);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer;transition:all var(--transition);background:var(--surface-2)" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-dark)'">
+            <div style="margin-bottom:8px;display:flex;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--border-dark)" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+            <p style="font-size:.875rem;color:var(--text-secondary)">Glissez un PDF ici ou <span style="color:var(--primary);font-weight:600">parcourir</span></p>
+            <p style="font-size:.75rem;color:var(--text-muted);margin-top:4px">PDF, max 100 Mo</p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-checkbox">
+            <input type="checkbox" checked>
+            <span>Publier immédiatement</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-checkbox">
+            <input type="checkbox" checked>
+            <span>Indexer dans le RAG (Qdrant)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close-modal>Annuler</button>
+      <button class="btn btn-primary" onclick="showToast('Document ajouté avec succès !','success');document.getElementById('add-doc-modal').classList.remove('open')">
+        ✓ Ajouter le document
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+function filterDocs(val) {
+  const rows = document.querySelectorAll('#docs-tbody tr');
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(val.toLowerCase()) || !val ? '' : 'none';
+  });
+}
+function toggleAll(cb) {
+  document.querySelectorAll('#docs-tbody input[type=checkbox]').forEach(c => c.checked = cb.checked);
+  updateBulk();
+}
+function updateBulk() {
+  const checked = document.querySelectorAll('#docs-tbody input[type=checkbox]:checked');
+  const bar = document.getElementById('bulk-bar');
+  bar.style.display = checked.length > 0 ? 'flex' : 'none';
+  if (checked.length > 0) {
+    bar.querySelector('span').textContent = `${checked.length} document${checked.length > 1 ? 's' : ''} sélectionné${checked.length > 1 ? 's' : ''}`;
+  }
+}
+</script>
+</body>
+</html>

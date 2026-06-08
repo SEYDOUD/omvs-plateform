@@ -1,0 +1,16 @@
+{
+  "name": "omvs-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/api",
+    "apps/chatbot"
+  ],
+  "scripts": {
+    "dev": "docker compose -f docker-compose.dev.yml up",
+    "prod": "docker compose -f docker-compose.yml up -d --build",
+    "down": "docker compose down",
+    "migrate": "docker compose -f docker-compose.migration.yml up --build"
+  }
+}

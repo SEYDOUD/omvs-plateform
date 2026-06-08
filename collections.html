@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections Digitales — OMVS Plateforme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/omvs-logo.svg" class="navbar-logo-img" alt="OMVS">
+      <div class="navbar-name">
+        <span class="title">OMVS</span>
+        <span class="subtitle">Plateforme Documentaire</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <a href="index.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        Accueil
+      </a>
+      <a href="catalogue.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Catalogue
+      </a>
+      <a href="collections.html" class="nav-link active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Collections
+      </a>
+      <a href="chatbot.html" class="nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Chatbot IA
+      </a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Connexion</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" class="nav-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    Accueil
+  </a>
+  <a href="catalogue.html" class="nav-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    Catalogue
+  </a>
+  <a href="collections.html" class="nav-link active">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Collections
+  </a>
+  <a href="chatbot.html" class="nav-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Chatbot IA
+  </a>
+</div>
+
+<!-- HERO -->
+<div class="collections-hero">
+  <div class="container">
+    <span style="display:inline-block;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);padding:5px 14px;border-radius:99px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;border:1px solid rgba(255,255,255,.25)">
+      Patrimoine OMVS · OERS 1972–2024
+    </span>
+    <h1 class="collections-hero-title">Collections Digitales</h1>
+    <p class="collections-hero-desc">
+      17 collections thématiques préservant le patrimoine historique de l'OMVS :
+      discours, photographies, vidéos, cartes, magazines et documents fondateurs.
+    </p>
+  </div>
+</div>
+
+<div class="section" style="padding-top:48px">
+  <div class="container">
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px">
+      <div class="stat-card" style="text-align:center">
+        <div style="display:flex;justify-content:center;margin-bottom:8px">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.75"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="stat-value">17</div>
+        <div class="stat-label">Collections thématiques</div>
+      </div>
+      <div class="stat-card" style="text-align:center">
+        <div style="display:flex;justify-content:center;margin-bottom:8px">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="stat-value">2 340</div>
+        <div class="stat-label">Documents patrimoniaux</div>
+      </div>
+      <div class="stat-card" style="text-align:center">
+        <div style="display:flex;justify-content:center;margin-bottom:8px">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="1.75"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="stat-value">2 840</div>
+        <div class="stat-label">Photographies</div>
+      </div>
+      <div class="stat-card" style="text-align:center">
+        <div style="display:flex;justify-content:center;margin-bottom:8px">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.75"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <div class="stat-value">89</div>
+        <div class="stat-label">Vidéos et films</div>
+      </div>
+    </div>
+
+    <!-- Type tabs -->
+    <div class="collections-type-tabs">
+      <button class="type-tab active" onclick="filterCollections('all')">Toutes (17)</button>
+      <button class="type-tab" onclick="filterCollections('doc')">Documents</button>
+      <button class="type-tab" onclick="filterCollections('photo')">Photos</button>
+      <button class="type-tab" onclick="filterCollections('video')">Vidéos</button>
+      <button class="type-tab" onclick="filterCollections('audio')">Audio</button>
+      <button class="type-tab" onclick="filterCollections('carte')">Cartes</button>
+    </div>
+
+    <!-- Collections grid -->
+    <div class="collections-big-grid" id="collections-grid">
+
+      <a href="collection-detail.html" class="coll-card animate-fade-in">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#0B3D6B 0%,#0077B6 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Discours et Allocutions</div>
+          <div class="coll-card-count">147 documents · 1972–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">PDF</span>
+            <span class="coll-type-chip">Audio</span>
+            <span class="coll-type-chip">Vidéo</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#2D4A22 0%,#4A8C30 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Photographies historiques</div>
+          <div class="coll-card-count">2 840 photos · 1979–2020</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">JPG</span>
+            <span class="coll-type-chip">PNG</span>
+            <span class="coll-type-chip">Haute résolution</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#3D1A6B 0%,#7C3AED 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Vidéos et documentaires</div>
+          <div class="coll-card-count">89 vidéos · 1985–2022</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">MP4</span>
+            <span class="coll-type-chip">Streaming</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#7C2D12 0%,#EA580C 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Cartes et plans</div>
+          <div class="coll-card-count">612 cartes · 1900–2020</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">PDF</span>
+            <span class="coll-type-chip">Vectoriel</span>
+            <span class="coll-type-chip">SIG</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#064E3B 0%,#059669 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><polyline points="20 7 4 7"/><polyline points="20 17 4 17"/><path d="M16 3l-4 4-4-4M8 21l4-4 4 4"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Conventions et traités</div>
+          <div class="coll-card-count">387 textes · 1963–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">PDF</span>
+            <span class="coll-type-chip">Bilingue</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#831843 0%,#DB2777 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16"/><path d="M4 22a2 2 0 01-2-2V4a2 2 0 012-2"/><line x1="12" y1="6" x2="16" y2="6"/><line x1="12" y1="10" x2="16" y2="10"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Magazines OMVS</div>
+          <div class="coll-card-count">96 numéros · 1979–2002</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">PDF</span>
+            <span class="coll-type-chip">Numérisé</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#1E3A5F 0%,#2563EB 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Archives audio</div>
+          <div class="coll-card-count">234 enregistrements · 1972–2010</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">MP3</span>
+            <span class="coll-type-chip">WAV</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#312E81 0%,#6366F1 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Construction des ouvrages</div>
+          <div class="coll-card-count">1 240 photos · 1977–1990</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">Photos</span>
+            <span class="coll-type-chip">Plans</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#14532D 0%,#16A34A 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M12 22V12M12 12S7 10 4 6c4 0 8 2 8 6zM12 12s5-2 8-6c-4 0-8 2-8 6z"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Agriculture et irrigation</div>
+          <div class="coll-card-count">421 documents · 1975–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">PDF</span>
+            <span class="coll-type-chip">Données</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#7C2D12 0%,#C2410C 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Hydroélectricité SOGEM</div>
+          <div class="coll-card-count">189 rapports · 1988–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">Rapport</span>
+            <span class="coll-type-chip">Statistiques</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#1A1A2E 0%,#16213E 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Environnement et biodiversité</div>
+          <div class="coll-card-count">298 études · 1980–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">EIES</span>
+            <span class="coll-type-chip">Données</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#134E4A 0%,#0F766E 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M19.38 20A11.6 11.6 0 0121 14l-9-4-9 4c1.34 2.7 3.6 5 6.38 6"/><path d="M19 13V7l-7-3-7 3v6"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Navigation fluviale</div>
+          <div class="coll-card-count">143 documents · 1974–2020</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">Plans</span>
+            <span class="coll-type-chip">Études</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#4A044E 0%,#A21CAF 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Conférences et séminaires</div>
+          <div class="coll-card-count">512 actes · 1973–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">Actes</span>
+            <span class="coll-type-chip">Présentations</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#0C4A6E 0%,#0284C7 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Données hydrologiques</div>
+          <div class="coll-card-count">34 ans de données · 1990–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">CSV</span>
+            <span class="coll-type-chip">Excel</span>
+            <span class="coll-type-chip">API</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#4A2C0D 0%,#92400E 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Archives OERS 1963–1972</div>
+          <div class="coll-card-count">89 documents · Pré-OMVS</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">Numérisé</span>
+            <span class="coll-type-chip">Historique</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#042F2E 0%,#115E59 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Coopération internationale</div>
+          <div class="coll-card-count">267 accords · 1972–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">Accords</span>
+            <span class="coll-type-chip">Protocoles</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="collection-detail.html" class="coll-card">
+        <div class="coll-card-header" style="background:linear-gradient(135deg,#2D1B69 0%,#5B21B6 100%);display:flex;align-items:center;justify-content:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M6.2 16.6C4.8 15.3 4 13.5 4 11.6c0-4.4 3.6-8 8-8s8 3.6 8 8c0 1.9-.8 3.7-2.2 5M12 8v4M8 22h8M12 14v8"/></svg>
+        </div>
+        <div class="coll-card-body">
+          <div class="coll-card-title">Télédétection et SIG</div>
+          <div class="coll-card-count">156 cartes · 2000–2024</div>
+          <div class="coll-card-types">
+            <span class="coll-type-chip">GeoTIFF</span>
+            <span class="coll-type-chip">Shapefile</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 OMVS — Collections Digitales Patrimoniales</span>
+      <a href="index.html" style="color:rgba(255,255,255,.5)">← Retour à l'accueil</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/chatbot-bubble.js"></script>
+<script>
+function filterCollections(type) {
+  document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  showToast(`Collection filtrée : ${type === 'all' ? 'Toutes' : type}`, 'info', 2000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+version: '3.9'
+
+networks:
+  frontend:
+    driver: bridge
+  data:
+    driver: bridge
+  storage:
+    driver: bridge
+  monitoring:
+    driver: bridge
+
+volumes:
+  mongo-data:
+  es-data:
+  qdrant-data:
+  redis-data:
+  minio-data:
+  certbot-certs:
+  grafana-data:
+  prometheus-data:
+  loki-data:
+
+services:
+
+  # ── REVERSE PROXY ─────────────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: omvs-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - certbot-certs:/etc/letsencrypt:ro
+      - ./nginx/webroot:/var/www/certbot:ro
+    networks:
+      - frontend
+    depends_on:
+      - nextjs
+      - nestjs-api
+      - chatbot
+
+  certbot:
+    image: certbot/certbot
+    container_name: omvs-certbot
+    volumes:
+      - certbot-certs:/etc/letsencrypt
+      - ./nginx/webroot:/var/www/certbot
+    entrypoint: >
+      /bin/sh -c "trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;"
+
+  # ── FRONTEND ──────────────────────────────────────────────────────────
+  nextjs:
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile
+    container_name: omvs-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      NEXT_PUBLIC_CHATBOT_WS_URL: ${NEXT_PUBLIC_CHATBOT_WS_URL}
+    expose:
+      - "3000"
+    networks:
+      - frontend
+    depends_on:
+      - nestjs-api
+
+  # ── API ───────────────────────────────────────────────────────────────
+  nestjs-api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: omvs-api
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "4000"
+    networks:
+      - frontend
+      - data
+      - storage
+    depends_on:
+      - mongodb
+      - redis
+      - elasticsearch
+      - minio
+
+  # ── CHATBOT ───────────────────────────────────────────────────────────
+  chatbot:
+    build:
+      context: ./apps/chatbot
+      dockerfile: Dockerfile
+    container_name: omvs-chatbot
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "4001"
+    networks:
+      - frontend
+      - data
+    depends_on:
+      - mongodb
+      - redis
+      - qdrant
+
+  # ── MONGODB ───────────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: omvs-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB}
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ── ELASTICSEARCH ─────────────────────────────────────────────────────
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: omvs-elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - cluster.name=omvs-cluster
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ── QDRANT ────────────────────────────────────────────────────────────
+  qdrant:
+    image: qdrant/qdrant:v1.9.1
+    container_name: omvs-qdrant
+    restart: unless-stopped
+    volumes:
+      - qdrant-data:/qdrant/storage
+    networks:
+      - data
+
+  # ── REDIS ─────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: omvs-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD} --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── MINIO ─────────────────────────────────────────────────────────────
+  minio:
+    image: minio/minio:latest
+    container_name: omvs-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
+    volumes:
+      - minio-data:/data
+    networks:
+      - storage
+      - frontend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── PROMETHEUS ────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: omvs-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-30d}'
+    networks:
+      - monitoring
+      - data
+
+  # ── GRAFANA ───────────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    container_name: omvs-grafana
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      GF_SERVER_HTTP_PORT: 3000
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - monitoring
+      - frontend
+    depends_on:
+      - prometheus
+      - loki
+
+  # ── LOKI ──────────────────────────────────────────────────────────────
+  loki:
+    image: grafana/loki:2.9.0
+    container_name: omvs-loki
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/loki/loki-config.yaml:/etc/loki/config.yaml:ro
+      - loki-data:/loki
+    command: -config.file=/etc/loki/config.yaml
+    networks:
+      - monitoring
+
+  # ── PORTAINER ─────────────────────────────────────────────────────────
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: omvs-portainer
+    restart: unless-stopped
+    ports:
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer-data:/data
+    networks:
+      - monitoring
+
+volumes:
+  mongo-data:
+  es-data:
+  qdrant-data:
+  redis-data:
+  minio-data:
+  certbot-certs:
+  grafana-data:
+  prometheus-data:
+  loki-data:
+  portainer-data:
