@@ -1,7 +1,10 @@
-# Env
+# Env — NE JAMAIS commiter les fichiers avec de vraies valeurs
 .env
 .env.local
 .env.*.local
+.env.prod          # Fichier de production réel (sur le VPS uniquement)
+!.env.example
+!.env.prod.example
 
 # Node
 node_modules/
@@ -18,9 +21,21 @@ apps/chatbot/dist/
 
 # Python
 migration/__pycache__/
+migration/**/__pycache__/
 migration/*.pyc
+migration/**/*.pyc
 migration/venv/
 migration/.venv/
+
+# Build artifacts
+apps/frontend/tsconfig.tsbuildinfo
+
+# Runtime / reports
+migration/migration_report.json
+
+# Dumps SQL WordPress (gros fichiers, jamais commités)
+migration/data/*.gz
+migration/data/*.sql
 
 # Docker volumes (local dev)
 .docker-data/
@@ -28,6 +43,11 @@ migration/.venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Rapport audit (HTML généré, PDF)
+docs/*.html
+docs/*.pdf
+docs/generate_pdf.py
 
 # IDE
 .vscode/

@@ -2,16 +2,24 @@
 const nextConfig = {
   output: 'standalone',
   images: {
-    domains: ['localhost', 'minio'],
+    remotePatterns: [
+      { protocol: 'http',  hostname: 'localhost' },
+      { protocol: 'http',  hostname: 'minio' },
+      { protocol: 'https', hostname: process.env.DOMAIN || 'localhost' },
+    ],
   },
-  async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/:path*`,
-      },
-    ];
-  },
+  // En développement uniquement : proxy /api/* vers NestJS local.
+  // En production, Nginx fait le routing directement.
+  ...(process.env.NODE_ENV !== 'production' && {
+    async rewrites() {
+      return [
+        {
+          source: '/api/:path*',
+          destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/:path*`,
+        },
+      ];
+    },
+  }),
 };
 
 module.exports = nextConfig;

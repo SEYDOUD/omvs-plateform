@@ -1,0 +1,239 @@
+version: '3.9'
+
+# ── Plateforme Documentaire OMVS — Production ────────────────────────────────
+# Images tirées de GitHub Container Registry (ghcr.io).
+# Les services de données (MongoDB, ES, MinIO…) sont persistants sur le VPS
+# et ne sont PAS reconstruits à chaque déploiement.
+#
+# Usage:
+#   docker compose -f docker-compose.prod.yml up -d
+#   docker compose -f docker-compose.prod.yml pull nextjs nestjs-api chatbot migration
+#   docker compose -f docker-compose.prod.yml up -d --no-deps nextjs nestjs-api chatbot migration
+
+networks:
+  frontend:
+    driver: bridge
+  data:
+    driver: bridge
+  storage:
+    driver: bridge
+  monitoring:
+    driver: bridge
+
+volumes:
+  mongo-data:
+  es-data:
+  qdrant-data:
+  redis-data:
+  minio-data:
+  grafana-data:
+  prometheus-data:
+  migration-data:
+
+services:
+
+  # ── NGINX (reverse proxy + SSL) ───────────────────────────────────────────
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: omvs-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro          # Certificats Let's Encrypt
+      - /var/www/certbot:/var/www/certbot:ro           # Challenge ACME
+    networks:
+      - frontend
+    depends_on:
+      - nextjs
+      - nestjs-api
+
+  # ── FRONTEND ──────────────────────────────────────────────────────────────
+  nextjs:
+    image: ghcr.io/${GITHUB_REPOSITORY}/frontend:${IMAGE_TAG:-latest}
+    container_name: omvs-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+      NEXT_PUBLIC_CHATBOT_WS_URL: ${NEXT_PUBLIC_CHATBOT_WS_URL}
+      DOMAIN: ${DOMAIN}
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+    expose:
+      - "3000"
+    networks:
+      - frontend
+    depends_on:
+      - nestjs-api
+
+  # ── API ───────────────────────────────────────────────────────────────────
+  nestjs-api:
+    image: ghcr.io/${GITHUB_REPOSITORY}/api:${IMAGE_TAG:-latest}
+    container_name: omvs-api
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      NODE_ENV: production
+    volumes:
+      - migration-data:/app/migration-data
+    expose:
+      - "4000"
+    networks:
+      - frontend
+      - data
+      - storage
+    depends_on:
+      - mongodb
+      - redis
+
+  # ── CHATBOT ───────────────────────────────────────────────────────────────
+  chatbot:
+    image: ghcr.io/${GITHUB_REPOSITORY}/chatbot:${IMAGE_TAG:-latest}
+    container_name: omvs-chatbot
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      NODE_ENV: production
+    expose:
+      - "4001"
+    networks:
+      - frontend
+      - data
+    depends_on:
+      - mongodb
+      - redis
+      - qdrant
+
+  # ── MIGRATION (daemon) ────────────────────────────────────────────────────
+  migration:
+    image: ghcr.io/${GITHUB_REPOSITORY}/migration:${IMAGE_TAG:-latest}
+    container_name: omvs-migration
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - migration-data:/app/data
+    networks:
+      - data
+      - storage
+    depends_on:
+      - mongodb
+      - elasticsearch
+      - qdrant
+      - redis
+      - minio
+    command: python server.py
+
+  # ── MONGODB ───────────────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: omvs-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB}
+    volumes:
+      - mongo-data:/data/db
+    expose:
+      - "27017"
+    networks:
+      - data
+
+  # ── ELASTICSEARCH ─────────────────────────────────────────────────────────
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: omvs-elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    expose:
+      - "9200"
+    networks:
+      - data
+
+  # ── QDRANT ────────────────────────────────────────────────────────────────
+  qdrant:
+    image: qdrant/qdrant:v1.9.1
+    container_name: omvs-qdrant
+    restart: unless-stopped
+    volumes:
+      - qdrant-data:/qdrant/storage
+    expose:
+      - "6333"
+    networks:
+      - data
+
+  # ── REDIS ─────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: omvs-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD} --appendonly yes
+    volumes:
+      - redis-data:/data
+    expose:
+      - "6379"
+    networks:
+      - data
+
+  # ── MINIO ─────────────────────────────────────────────────────────────────
+  minio:
+    image: minio/minio:latest
+    container_name: omvs-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
+    volumes:
+      - minio-data:/data
+    expose:
+      - "9000"
+      - "9001"
+    networks:
+      - storage
+      - frontend
+
+  # ── PROMETHEUS ────────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: omvs-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    expose:
+      - "9090"
+    networks:
+      - monitoring
+      - data
+
+  # ── GRAFANA ───────────────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    container_name: omvs-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      GF_SERVER_ROOT_URL: https://${DOMAIN}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    expose:
+      - "3000"
+    networks:
+      - monitoring
+      - frontend

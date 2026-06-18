@@ -46,11 +46,19 @@ export default function LoginPage() {
     <div className="min-h-screen grid md:grid-cols-2">
 
       {/* ── PANNEAU GAUCHE : Branding ── */}
-      <div className="hidden md:flex flex-col items-center justify-center bg-primary-600 px-12 py-16">
-        <div className="w-full max-w-sm">
-          {/* Logo placeholder */}
-          <div className="w-20 h-20 bg-white/15 rounded-2xl flex items-center justify-center mb-7">
-            <span className="text-white font-black text-2xl tracking-tight">OMVS</span>
+      <div className="hidden md:flex flex-col justify-between bg-primary-600 px-12 py-16 relative overflow-hidden">
+        {/* Motif fond */}
+        <div className="absolute inset-0 opacity-[0.06]" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+        }} />
+        <div className="relative w-full max-w-sm mx-auto flex flex-col h-full justify-center">
+          {/* Logo réel */}
+          <div className="flex items-center gap-4 mb-8">
+            <img src="/logo-omvs.jpg" alt="Logo OMVS" width={72} height={72} style={{ objectFit: 'contain' }} className="shrink-0" />
+            <div>
+              <div className="text-white font-black text-xl leading-tight">OMVS</div>
+              <div className="text-white/55 text-xs leading-snug mt-0.5">Plateforme<br />Documentaire Unifiée</div>
+            </div>
           </div>
 
           <p className="text-white/60 text-xs font-bold tracking-widest uppercase mb-2">
@@ -89,6 +97,14 @@ export default function LoginPage() {
             </svg>
             Retour au portail public
           </Link>
+        </div>
+
+        {/* Pays membres */}
+        <div className="relative flex items-center gap-2 mt-8">
+          {['🇸🇳', '🇲🇱', '🇲🇷', '🇬🇳'].map(flag => (
+            <span key={flag} className="text-2xl">{flag}</span>
+          ))}
+          <span className="text-white/35 text-xs ml-2">4 pays membres</span>
         </div>
       </div>
 

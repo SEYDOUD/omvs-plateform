@@ -5,6 +5,10 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { RedisModule } from './redis/redis.module';
 import { SeedModule } from './seed/seed.module';
+import { MigrationModule } from './migration/migration.module';
+import { DocumentsModule } from './documents/documents.module';
+import { SearchModule } from './search/search.module';
+import { CollectionsModule } from './collections/collections.module';
 
 @Module({
   imports: [
@@ -23,6 +27,10 @@ import { SeedModule } from './seed/seed.module';
     UsersModule,
     AuthModule,
     SeedModule,
+    MigrationModule,
+    DocumentsModule,
+    SearchModule,
+    CollectionsModule,
   ],
 })
 export class AppModule {}

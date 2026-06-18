@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rapport d'Activité — Plateforme OMVS · Jokko</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    :root {
+      --orange: #F26522; --orange-dark: #C94F0F; --orange-light: #FEF3EC;
+      --dark: #2D2D2D; --dark2: #1A1A1A;
+      --gray: #6B7280; --gray-light: #F9FAFB; --border: #E5E7EB;
+      --green: #3d8c14; --green-dark: #2d6a0e; --green-light: #edf7e4;
+      --blue: #1a56b0; --blue-light: #e8f0fb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #111827; background: #fff; font-size: 14px; line-height: 1.6; }
+    @media print { .no-print { display: none !important; } .page-break { page-break-after: always; break-after: page; } body { font-size: 11.5px; } }
+    .page-break { page-break-after: always; break-after: page; }
+
+    .print-btn { position: fixed; top: 20px; right: 20px; z-index: 999; background: var(--orange); color: #fff; border: none; padding: 10px 22px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(242,101,34,.4); }
+
+    /* COVER */
+    .cover { min-height: 100vh; background: var(--dark2); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .cover-stripe { background: var(--orange); height: 8px; }
+    .cover-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(242,101,34,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(242,101,34,.06) 1px, transparent 1px); background-size: 40px 40px; }
+    .cover-inner { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 48px; text-align: center; position: relative; z-index: 1; }
+    .cover-logo-box { background: #fff; border-radius: 20px; padding: 18px 28px; margin-bottom: 32px; display: inline-block; box-shadow: 0 8px 40px rgba(0,0,0,.4); }
+    .cover-logo-box img { height: 70px; width: auto; display: block; object-fit: contain; }
+    .cover-logo-box .fallback { font-size: 26px; font-weight: 900; color: var(--orange); }
+    .cover-line { width: 60px; height: 4px; background: var(--orange); border-radius: 2px; margin: 0 auto 24px; }
+    .cover-eyebrow { color: rgba(255,255,255,.35); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 18px; }
+    .cover h1 { color: #fff; font-size: 38px; font-weight: 900; line-height: 1.15; margin-bottom: 14px; }
+    .cover h1 span { color: var(--orange); }
+    .cover-desc { color: rgba(255,255,255,.5); font-size: 15px; max-width: 520px; margin: 0 auto 44px; }
+    .cover-stats { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cs { border: 1px solid rgba(242,101,34,.3); border-top: 3px solid var(--orange); border-radius: 12px; padding: 16px 24px; text-align: center; background: rgba(255,255,255,.04); }
+    .cs .v { color: var(--orange); font-size: 22px; font-weight: 900; }
+    .cs .l { color: rgba(255,255,255,.4); font-size: 10px; margin-top: 3px; }
+    .cover-bottom { padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,.06); position: relative; z-index: 1; }
+    .cover-bottom span { color: rgba(255,255,255,.3); font-size: 11px; }
+
+    /* LAYOUT */
+    .container { max-width: 880px; margin: 0 auto; padding: 40px 40px; }
+    .page-hd { background: var(--dark); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+    .page-hd h2 { color: #fff; font-size: 16px; font-weight: 800; }
+    .page-hd .badge { background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 50px; }
+    .sh { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .sh-n { width: 32px; height: 32px; background: var(--orange); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+    .sh-title { font-size: 19px; font-weight: 800; color: var(--dark); }
+    .sh-sub { font-size: 12px; color: var(--gray); }
+    .note { background: var(--orange-light); border-left: 3px solid var(--orange); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 12px; color: #7c3a0a; margin-bottom: 18px; }
+    .note strong { display: block; margin-bottom: 3px; font-weight: 700; }
+
+    /* BROWSER MOCK */
+    .screen { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+    .screen-bar { background: var(--dark); padding: 8px 12px; display: flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-r { background: #ef4444; } .dot-y { background: #f59e0b; } .dot-g { background: #22c55e; }
+    .screen-url { flex: 1; background: rgba(255,255,255,.08); border-radius: 4px; padding: 3px 10px; font-size: 10px; color: rgba(255,255,255,.45); margin: 0 8px; }
+
+    /* NAVBAR */
+    .navbar { background: var(--green); padding: 10px 20px; display: flex; align-items: center; gap: 14px; }
+    .nav-logo { display: flex; align-items: center; gap: 7px; }
+    .nav-logo-box { width: 20px; height: 20px; background: rgba(255,255,255,.9); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 900; color: var(--green); }
+    .nav-logo span { color: #fff; font-size: 11px; font-weight: 800; }
+    .nav-links { display: flex; gap: 4px; }
+    .nl { color: rgba(255,255,255,.65); font-size: 9px; padding: 3px 8px; border-radius: 5px; }
+    .nl.active { background: rgba(255,255,255,.2); color: #fff; font-weight: 700; }
+    .nav-search { flex: 1; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 4px 10px; font-size: 9px; color: rgba(255,255,255,.4); }
+    .nav-btn { background: #fff; color: var(--green); font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+
+    /* HERO */
+    .hero { background: linear-gradient(160deg, rgba(29,75,14,.9) 0%, rgba(26,86,176,.72) 100%); padding: 36px 28px; text-align: center; }
+    .hero-logo { width: 52px; height: 52px; background: rgba(255,255,255,.95); border-radius: 12px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900; color: var(--green); }
+    .hero h2 { color: #fff; font-size: 20px; font-weight: 900; margin-bottom: 6px; line-height: 1.3; }
+    .hero p  { color: rgba(255,255,255,.65); font-size: 11px; margin-bottom: 14px; }
+    .hero-search { background: #fff; border-radius: 10px; padding: 9px 14px; display: flex; align-items: center; max-width: 380px; margin: 0 auto; box-shadow: 0 4px 16px rgba(0,0,0,.2); gap: 8px; }
+    .hero-search span { color: #9ca3af; font-size: 10px; flex: 1; }
+    .hero-search button { background: var(--green); color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 9px; font-weight: 700; }
+    .hero-chips { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+    .hchip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.8); font-size: 9px; padding: 3px 9px; border-radius: 50px; }
+
+    /* STATS */
+    .stat-row { display: flex; border-top: 1px solid var(--border); background: #fff; }
+    .sc { flex: 1; text-align: center; padding: 12px 8px; border-right: 1px solid var(--border); }
+    .sc:last-child { border-right: none; }
+    .sc .v { font-size: 17px; font-weight: 900; color: var(--green); }
+    .sc .l { font-size: 9px; color: var(--gray); margin-top: 2px; }
+
+    /* COLLECTIONS GRID */
+    .coll-grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; padding: 14px; background: #f9fafb; }
+    .coll-tile { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .coll-thumb { height: 42px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .coll-info { padding: 7px 9px; }
+    .coll-name { font-size: 10px; font-weight: 700; color: #111; }
+    .coll-count { font-size: 9px; color: var(--gray); }
+
+    /* DOMAINES */
+    .domaines { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px; }
+    .dom { display: flex; align-items: center; gap: 7px; padding: 7px; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+    .dom span { font-size: 13px; }
+    .dom p { font-size: 9px; font-weight: 700; color: #111; }
+
+    /* PAYS */
+    .pays-section { background: linear-gradient(135deg,#5aaa1e 0%,#3d8c14 60%,#2d7010 100%); padding: 16px; }
+    .pays-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pays-card { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 9px; }
+    .pays-flag { font-size: 22px; }
+    .pays-name { color: #fff; font-size: 11px; font-weight: 700; }
+    .pays-cap { color: rgba(255,255,255,.5); font-size: 9px; }
+
+    /* KPI */
+    .kpi-wrap { background: var(--blue); padding: 14px; display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; text-align: center; }
+    .kpi-item .v { color: #fff; font-size: 16px; font-weight: 900; }
+    .kpi-item .l { color: rgba(255,255,255,.5); font-size: 9px; margin-top: 2px; }
+
+    /* LOGIN */
+    .login-wrap { display: flex; }
+    .login-left { background: var(--green); padding: 24px 18px; width: 42%; flex-shrink: 0; }
+    .login-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .login-brand-box { width: 34px; height: 34px; background: rgba(255,255,255,.95); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 900; color: var(--green); }
+    .login-brand .ln { color: #fff; font-size: 12px; font-weight: 800; }
+    .login-brand .ls { color: rgba(255,255,255,.5); font-size: 9px; display: block; }
+    .login-left h3 { color: #fff; font-size: 15px; font-weight: 900; margin-bottom: 8px; line-height: 1.35; }
+    .login-left p  { color: rgba(255,255,255,.6); font-size: 10px; margin-bottom: 14px; line-height: 1.6; }
+    .lstat { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .lsi { width: 24px; height: 24px; background: rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+    .lsv { color: #fff; font-size: 11px; font-weight: 700; }
+    .lsl { color: rgba(255,255,255,.5); font-size: 9px; }
+    .login-flags { display: flex; gap: 6px; margin-top: 12px; font-size: 16px; }
+    .login-right { flex: 1; padding: 24px 18px; background: #fff; }
+    .login-right h3 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .login-right .sub { font-size: 10px; color: var(--gray); margin-bottom: 14px; }
+    .inp { background: #f9fafb; border: 1px solid var(--border); border-radius: 7px; padding: 8px 12px; font-size: 10px; color: #9ca3af; margin-bottom: 7px; }
+    .btn-green { background: var(--green); color: #fff; border-radius: 7px; padding: 9px; font-size: 10px; font-weight: 700; text-align: center; }
+    .sep-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 9px; color: var(--gray); }
+    .sep-line { flex: 1; height: 1px; background: var(--border); }
+    .demo-row { display: flex; gap: 6px; }
+    .demo-btn { flex: 1; border: 1px solid var(--border); border-radius: 7px; padding: 6px; font-size: 9px; text-align: center; color: var(--gray); }
+    .demo-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-top: 10px; }
+    .demo-box .hd { font-size: 8px; font-weight: 800; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+    .demo-line { font-size: 9px; color: #374151; margin-bottom: 3px; }
+    .demo-code { background: #e5e7eb; padding: 1px 5px; border-radius: 3px; font-size: 8px; font-family: monospace; }
+
+    /* ADMIN */
+    .admin-wrap { display: flex; }
+    .admin-side { width: 136px; background: var(--green); padding: 12px 9px; flex-shrink: 0; }
+    .side-brand { display: flex; align-items: center; gap: 6px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .side-logo { width: 20px; height: 20px; background: rgba(255,255,255,.9); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 6px; font-weight: 900; color: var(--green); }
+    .side-text { color: #fff; font-size: 10px; font-weight: 700; }
+    .side-sub { color: rgba(255,255,255,.4); font-size: 8px; }
+    .nav-item { display: flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 6px; font-size: 9px; color: rgba(255,255,255,.6); margin-bottom: 2px; }
+    .nav-item.active { background: rgba(255,255,255,.18); color: #fff; font-weight: 700; }
+    .nav-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .admin-main { flex: 1; background: #f9fafb; padding: 12px; }
+    .page-title-bar { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .pt-title { font-size: 12px; font-weight: 800; color: #111; }
+    .pt-sub { font-size: 9px; color: var(--gray); }
+    .pt-actions { display: flex; gap: 5px; align-items: center; }
+    .icon-btn { width: 24px; height: 24px; background: #f3f4f6; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+    .role-badge { background: var(--green-light); border: 1px solid #d1fae5; border-radius: 6px; padding: 2px 8px; font-size: 8px; font-weight: 700; color: var(--green); }
+    .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
+    .kpi .v { font-size: 14px; font-weight: 800; color: #111; }
+    .kpi .l { font-size: 9px; color: var(--gray); margin-top: 1px; }
+    .kpi .d { font-size: 9px; color: #16a34a; margin-top: 3px; font-weight: 700; }
+    .quick-row { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; margin-bottom: 10px; }
+    .quick { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 4px; text-align: center; }
+    .qi { font-size: 13px; margin-bottom: 3px; }
+    .ql { font-size: 8px; font-weight: 700; color: #374151; }
+    .bottom-row { display: flex; gap: 8px; }
+    .chart-box { flex: 2; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
+    .chart-box h4 { font-size: 10px; font-weight: 700; margin-bottom: 8px; }
+    .bars { display: flex; align-items: flex-end; gap: 2px; height: 44px; }
+    .bar { flex: 1; border-radius: 2px 2px 0 0; min-width: 3px; }
+    .svc-box { flex: 1; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
+    .svc-box h4 { font-size: 10px; font-weight: 700; margin-bottom: 8px; }
+    .svc { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .svc-name { font-size: 9px; color: #374151; }
+    .svc-ok { font-size: 9px; color: #16a34a; font-weight: 700; }
+
+    /* ADMIN COLLECTIONS */
+    .ac-wrap { display: flex; }
+    .ac-side { width: 118px; background: #f9fafb; border-right: 1px solid var(--border); padding: 10px 8px; }
+    .ac-side-hd { font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--gray); letter-spacing: .08em; margin-bottom: 8px; }
+    .folder { display: flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 6px; font-size: 9px; color: #374151; margin-bottom: 2px; }
+    .folder.active { background: var(--green-light); color: var(--green); font-weight: 700; }
+    .fc { margin-left: auto; background: #e5e7eb; border-radius: 50px; padding: 0 5px; font-size: 8px; color: #6b7280; }
+    .folder.active .fc { background: rgba(61,140,20,.15); color: var(--green); }
+    .ac-main { flex: 1; padding: 12px; }
+    .ac-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .ac-title { font-size: 11px; font-weight: 800; color: #111; }
+    .ac-actions { display: flex; gap: 5px; }
+    .btn-add { background: var(--green); color: #fff; font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+    .view-btn { background: #f3f4f6; font-size: 9px; padding: 4px 7px; border-radius: 6px; }
+    .ac-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .ac-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .ac-thumb { height: 46px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .ac-info { padding: 7px 9px; border-top: 1px solid var(--border); }
+    .ac-name { font-size: 10px; font-weight: 700; color: #111; }
+    .ac-cnt  { font-size: 9px; color: var(--gray); }
+
+    /* CATALOGUE */
+    .cat-wrap { display: flex; }
+    .cat-side { width: 128px; padding: 12px; border-right: 1px solid var(--border); flex-shrink: 0; background: #fff; }
+    .cat-hd { font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--gray); letter-spacing: .08em; margin-bottom: 8px; }
+    .cat-sub { font-size: 9px; color: #374151; font-weight: 700; margin-bottom: 5px; }
+    .fi { display: flex; align-items: center; gap: 5px; font-size: 9px; color: #374151; margin-bottom: 4px; }
+    .cat-results { flex: 1; padding: 12px; }
+    .cat-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .cat-count { font-size: 9px; color: var(--gray); }
+    .cat-sort { font-size: 9px; color: var(--gray); }
+    .doc-row { display: flex; align-items: start; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 9px; margin-bottom: 6px; }
+    .doc-icon { width: 26px; height: 26px; background: #eff6ff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+    .doc-title { font-size: 10px; font-weight: 600; color: #111; }
+    .doc-meta  { font-size: 9px; color: var(--gray); margin-top: 2px; }
+    .doc-dl { color: var(--green); font-weight: 600; }
+
+    /* CHARTE */
+    .swatch-row { display: flex; gap: 12px; margin-bottom: 20px; }
+    .swatch { flex: 1; border-radius: 12px; overflow: hidden; min-width: 80px; }
+    .sw-c { height: 60px; }
+    .sw-i { padding: 8px 10px; background: #fff; border: 1px solid var(--border); border-top: none; }
+    .sw-n { font-size: 11px; font-weight: 700; }
+    .sw-h { font-size: 10px; color: var(--gray); font-family: monospace; }
+
+    /* MODALE */
+    .modal-overlay { position: relative; }
+    .modal-blur { background: #f3f4f6; padding: 20px; font-size: 9px; color: #ccc; filter: blur(1.5px); opacity: .5; }
+    .modal-centered { position: absolute; inset: 0; background: rgba(0,0,0,.28); display: flex; align-items: center; justify-content: center; }
+    .modal-box { background: #fff; border-radius: 14px; padding: 18px 20px; width: 300px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-title { font-size: 13px; font-weight: 800; color: #111; }
+    .modal-close { width: 24px; height: 24px; background: #f3f4f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .modal-label { font-size: 9px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    .modal-input { background: #f9fafb; border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 9px; color: #9ca3af; margin-bottom: 10px; }
+    .modal-btn { background: var(--green); color: #fff; border-radius: 8px; padding: 8px; font-size: 10px; font-weight: 700; text-align: center; }
+
+    /* TAGS */
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag { background: var(--orange-light); color: var(--orange-dark); border: 1px solid #FDDBC8; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 50px; }
+
+    /* TWO COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px; }
+
+    /* FOOTER */
+    .rep-footer { background: var(--dark2); display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; }
+    .rep-footer .lft { display: flex; align-items: center; gap: 12px; }
+    .rep-footer .lft img { height: 28px; object-fit: contain; filter: brightness(0) invert(1); opacity: .65; }
+    .rep-footer .lft .fb { color: var(--orange); font-size: 16px; font-weight: 900; }
+    .rep-footer .lft span { color: rgba(255,255,255,.35); font-size: 11px; }
+    .rep-footer .rgt { color: rgba(255,255,255,.3); font-size: 11px; text-align: right; line-height: 1.6; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">⬇ Exporter en PDF</button>
+
+<!-- ══════════════════ COUVERTURE ══════════════════ -->
+<div class="cover page-break">
+  <div class="cover-stripe"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-inner">
+    <div class="cover-logo-box">
+      <img src="rapport-jokko-logo.png" alt="Jokko"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="fallback" style="display:none;">Jokko<br/><span style="font-size:11px;font-weight:400;color:#999;">votre partenaire cloud</span></div>
+    </div>
+    <div class="cover-line"></div>
+    <div class="cover-eyebrow">Rapport d'activité — Client OMVS</div>
+    <h1>Développement de la<br/><span>Plateforme Documentaire</span></h1>
+    <p class="cover-desc">Interfaces utilisateur, identité visuelle et expérience d'administration du Centre de Documentation et des Archives de l'OMVS</p>
+    <div class="cover-stats">
+      <div class="cs"><div class="v">8</div><div class="l">Pages développées</div></div>
+      <div class="cs"><div class="v">12+</div><div class="l">Composants UI</div></div>
+      <div class="cs"><div class="v">3</div><div class="l">Rôles utilisateurs</div></div>
+      <div class="cs"><div class="v">Juin 2026</div><div class="l">Période</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>Jokko — votre partenaire cloud</span>
+    <span>🇸🇳 🇲🇱 🇲🇷 🇬🇳 &nbsp; 4 pays membres OMVS</span>
+    <span>15 Juin 2026</span>
+  </div>
+</div>
+
+<!-- ══════════════════ 01 PAGE D'ACCUEIL ══════════════════ -->
+<div class="page-hd"><h2>01 — Page d'accueil</h2><span class="badge">Portail public</span></div>
+<div class="container">
+  <div class="sh"><div class="sh-n">1</div><div><div class="sh-title">Page d'accueil — Portail public OMVS</div><div class="sh-sub">Hero photo bannière + 6 sections + footer institutionnel</div></div></div>
+  <div class="note"><strong>Activité réalisée</strong>Conception complète de la page d'accueil : hero avec photo de fond (barrage Manantali), barre de recherche rapide, collections dynamiques depuis l'API, domaines documentaires, pays membres avec drapeaux, chiffres clés en bleu fleuve, section À propos et footer.</div>
+
+  <div class="screen">
+    <div class="screen-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="screen-url">omvs-platform.org</div></div>
+    <div class="navbar">
+      <div class="nav-logo"><div class="nav-logo-box">▣</div><span>OMVS</span></div>
+      <div class="nav-links"><span class="nl active">Accueil</span><span class="nl">Catalogue</span><span class="nl">Collections</span></div>
+      <div class="nav-search">🔍 Rechercher un document…</div>
+      <div class="nav-btn">Connexion</div>
+    </div>
+    <div class="hero">
+      <div class="hero-logo">OMVS</div>
+      <h2>La mémoire documentaire<br/>du fleuve Sénégal</h2>
+      <p>Accédez à l'ensemble des documents, rapports, archives audiovisuelles<br/>et ressources de l'OMVS depuis 1972.</p>
+      <div class="hero-search"><span>🔍 Rechercher un document, rapport, décision…</span><button>Rechercher</button></div>
+      <div class="hero-chips"><span class="hchip">Rapport hydrologique</span><span class="hchip">Décision du Conseil</span><span class="hchip">Projet PGIRE</span><span class="hchip">Convention</span></div>
+    </div>
+    <div class="stat-row">
+      <div class="sc"><div class="v">13 550</div><div class="l">Documents archivés</div></div>
+      <div class="sc"><div class="v">17</div><div class="l">Collections thématiques</div></div>
+      <div class="sc"><div class="v">4</div><div class="l">Pays membres</div></div>
+      <div class="sc"><div class="v">1972</div><div class="l">Année de création</div></div>
+    </div>
+    <div style="border-top:1px solid var(--border);background:#fff;padding:14px 20px;">
+      <div style="font-size:13px;font-weight:800;color:#111;margin-bottom:3px;">Collections digitales</div>
+      <div style="font-size:10px;color:var(--gray);margin-bottom:10px;">Archives audiovisuelles et photographiques</div>
+      <div class="coll-grid-4">
+        <div class="coll-tile"><div class="coll-thumb" style="background:#3b82f615;">📷</div><div class="coll-info" style="border-top:2px solid #3b82f650;"><div class="coll-name">Photos du fleuve</div><div class="coll-count">128 médias</div></div></div>
+        <div class="coll-tile"><div class="coll-thumb" style="background:#8b5cf615;">🎬</div><div class="coll-info" style="border-top:2px solid #8b5cf650;"><div class="coll-name">Vidéos barrages</div><div class="coll-count">94 médias</div></div></div>
+        <div class="coll-tile"><div class="coll-thumb" style="background:#f59e0b15;">🎵</div><div class="coll-info" style="border-top:2px solid #f59e0b50;"><div class="coll-name">Enregistrements</div><div class="coll-count">67 médias</div></div></div>
+        <div class="coll-tile"><div class="coll-thumb" style="background:#3d8c1415;">📄</div><div class="coll-info" style="border-top:2px solid #3d8c1450;"><div class="coll-name">Rapports officiels</div><div class="coll-count">45 médias</div></div></div>
+      </div>
+    </div>
+    <div class="two-col" style="padding:14px;background:#f9fafb;gap:10px;margin:0;">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:800;">Domaines documentaires</div>
+        <div class="domaines">
+          <div class="dom"><span>💧</span><p>Hydrologie</p></div>
+          <div class="dom"><span>⚡</span><p>Énergie</p></div>
+          <div class="dom"><span>⚓</span><p>Navigation</p></div>
+          <div class="dom"><span>🌾</span><p>Agriculture</p></div>
+          <div class="dom"><span>🌳</span><p>Environnement</p></div>
+          <div class="dom"><span>⚖️</span><p>Gouvernance</p></div>
+        </div>
+      </div>
+      <div style="border-radius:10px;overflow:hidden;">
+        <div class="pays-section">
+          <div style="color:#fff;font-size:11px;font-weight:800;margin-bottom:8px;">Pays membres</div>
+          <div class="pays-grid">
+            <div class="pays-card"><span class="pays-flag">🇸🇳</span><div><div class="pays-name">Sénégal</div><div class="pays-cap">Dakar · 18M hab.</div></div></div>
+            <div class="pays-card"><span class="pays-flag">🇲🇱</span><div><div class="pays-name">Mali</div><div class="pays-cap">Bamako · 22M</div></div></div>
+            <div class="pays-card"><span class="pays-flag">🇲🇷</span><div><div class="pays-name">Mauritanie</div><div class="pays-cap">Nouakchott · 4.5M</div></div></div>
+            <div class="pays-card"><span class="pays-flag">🇬🇳</span><div><div class="pays-name">Guinée</div><div class="pays-cap">Conakry · 13M</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-wrap">
+      <div class="kpi-item"><div class="v">1 800 km</div><div class="l">Voies navigables</div></div>
+      <div class="kpi-item"><div class="v">3</div><div class="l">Barrages majeurs</div></div>
+      <div class="kpi-item"><div class="v">800 MW</div><div class="l">Capacité installée</div></div>
+      <div class="kpi-item"><div class="v">375 000</div><div class="l">Ha irrigables</div></div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag">Next.js 14</span><span class="tag">Photo barrage Manantali</span><span class="tag">Overlay gradient</span>
+    <span class="tag">Drapeaux emoji</span><span class="tag">API /collections</span><span class="tag">Vert OMVS #3d8c14</span><span class="tag">Bleu Fleuve #1a56b0</span>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════════════ 02 LOGIN ══════════════════ -->
+<div class="page-hd"><h2>02 — Page de connexion</h2><span class="badge">Auth</span></div>
+<div class="container">
+  <div class="sh"><div class="sh-n">2</div><div><div class="sh-title">Page de connexion — Design bicolonne</div><div class="sh-sub">Panneau identitaire OMVS + Formulaire JWT sécurisé</div></div></div>
+  <div class="note"><strong>Activité réalisée</strong>Redesign complet de la page login : panneau gauche avec logo réel OMVS, stats documentaires et drapeaux des 4 pays membres ; panneau droit avec formulaire react-hook-form + validation zod, toggle mot de passe, accès rapide démo Admin/Documentaliste.</div>
+
+  <div class="screen">
+    <div class="screen-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="screen-url">omvs-platform.org/login</div></div>
+    <div class="login-wrap">
+      <div class="login-left">
+        <div class="login-brand">
+          <div class="login-brand-box">OMVS</div>
+          <div><div class="ln">OMVS</div><span class="ls">Documentaire Unifiée</span></div>
+        </div>
+        <h3>La Mémoire du<br/>Fleuve Sénégal</h3>
+        <p>Plateforme unifiée du Centre de Documentation et des Archives — 4 pays membres.</p>
+        <div class="lstat"><div class="lsi">📄</div><div><div class="lsv">13 550</div><div class="lsl">Documents indexés</div></div></div>
+        <div class="lstat"><div class="lsi">🗂️</div><div><div class="lsv">17</div><div class="lsl">Collections patrimoniales</div></div></div>
+        <div class="lstat"><div class="lsi">🤖</div><div><div class="lsv">RAG · Claude</div><div class="lsl">Chatbot IA</div></div></div>
+        <div class="login-flags"><span>🇸🇳</span><span>🇲🇱</span><span>🇲🇷</span><span>🇬🇳</span><span style="color:rgba(255,255,255,.3);font-size:9px;margin-left:4px;align-self:center;">4 pays</span></div>
+      </div>
+      <div class="login-right">
+        <h3>Connexion</h3>
+        <div class="sub">Accédez à votre espace documentaire sécurisé</div>
+        <div class="inp">✉ &nbsp;vous@omvs.org</div>
+        <div class="inp">🔒 &nbsp;••••••••</div>
+        <div style="font-size:9px;color:var(--gray);margin-bottom:10px;display:flex;align-items:center;gap:5px;"><input type="checkbox" checked/> Se souvenir de moi 7 jours</div>
+        <div class="btn-green">🔐 &nbsp;Se connecter</div>
+        <div class="sep-row"><div class="sep-line"></div>accès rapide démo<div class="sep-line"></div></div>
+        <div class="demo-row"><div class="demo-btn">🛡 Admin</div><div class="demo-btn">📚 Documentaliste</div></div>
+        <div class="demo-box"><div class="hd">Comptes de démonstration</div><div class="demo-line">admin@omvs.org <span class="demo-code">admin123</span></div><div class="demo-line">doc@omvs.org <span class="demo-code">doc123</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag">Split-screen design</span><span class="tag">Logo OMVS réel</span><span class="tag">Drapeaux emoji</span>
+    <span class="tag">JWT Auth</span><span class="tag">react-hook-form + zod</span><span class="tag">Comptes démo</span>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════════════ 03 DASHBOARD ADMIN ══════════════════ -->
+<div class="page-hd"><h2>03 — Dashboard Administrateur</h2><span class="badge">Admin</span></div>
+<div class="container">
+  <div class="sh"><div class="sh-n">3</div><div><div class="sh-title">Tableau de bord — Espace administration</div><div class="sh-sub">KPIs · Accès rapides · Graphique 30 jours · État services</div></div></div>
+  <div class="note"><strong>Activité réalisée</strong>Enrichissement du dashboard admin : 4 KPIs avec badges de tendance, 6 tuiles d'accès rapides (Collections, Documents, Migration, Utilisateurs, Chatbot, Stats), graphique barres 30 jours, panneau état des services Docker et flux d'activité récente.</div>
+
+  <div class="screen">
+    <div class="screen-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="screen-url">omvs-platform.org/admin/dashboard</div></div>
+    <div class="admin-wrap">
+      <div class="admin-side">
+        <div class="side-brand"><div class="side-logo">▣</div><div><div class="side-text">OMVS</div><div class="side-sub">Documentaire</div></div></div>
+        <div class="nav-item active"><div class="nav-dot"></div>Tableau de bord</div>
+        <div class="nav-item"><div class="nav-dot"></div>Catalogue</div>
+        <div class="nav-item"><div class="nav-dot"></div>Documents</div>
+        <div class="nav-item"><div class="nav-dot"></div>Collections</div>
+        <div class="nav-item"><div class="nav-dot"></div>Utilisateurs</div>
+        <div class="nav-item"><div class="nav-dot"></div>Migration WP</div>
+        <div class="nav-item"><div class="nav-dot"></div>Journal d'audit</div>
+        <div class="nav-item"><div class="nav-dot"></div>Système</div>
+        <div class="nav-item"><div class="nav-dot"></div>Paramètres</div>
+      </div>
+      <div class="admin-main">
+        <div class="page-title-bar">
+          <div><div class="pt-title">Tableau de bord</div><div class="pt-sub">Bienvenue, Admin — vue d'ensemble de la plateforme</div></div>
+          <div class="pt-actions"><div class="icon-btn">🔍</div><div class="icon-btn">🔔</div><div class="role-badge">ADMIN</div></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">13 550</div><div class="l">Documents</div><div class="d">↑ +0.9%</div></div>
+          <div class="kpi"><div class="v">48 291</div><div class="l">Vues totales</div><div class="d">↑ +12%</div></div>
+          <div class="kpi"><div class="v">6 834</div><div class="l">Téléchargements</div><div class="d">↑ +8%</div></div>
+          <div class="kpi"><div class="v">1 247</div><div class="l">Questions IA</div><div class="d">↑ +34%</div></div>
+        </div>
+        <div style="font-size:8px;font-weight:800;text-transform:uppercase;color:var(--gray);letter-spacing:.08em;margin-bottom:5px;">Accès rapides</div>
+        <div class="quick-row">
+          <div class="quick"><div class="qi">🗂️</div><div class="ql">Collections</div></div>
+          <div class="quick"><div class="qi">📄</div><div class="ql">Documents</div></div>
+          <div class="quick"><div class="qi">🗄️</div><div class="ql">Migration</div></div>
+          <div class="quick"><div class="qi">👥</div><div class="ql">Utilisateurs</div></div>
+          <div class="quick"><div class="qi">🤖</div><div class="ql">Chatbot IA</div></div>
+          <div class="quick"><div class="qi">📊</div><div class="ql">Statistiques</div></div>
+        </div>
+        <div class="bottom-row" style="margin-top:8px;">
+          <div class="chart-box">
+            <h4>Activité — 30 derniers jours</h4>
+            <div class="bars">
+              <div class="bar" style="height:45%;background:#3d8c1440;"></div>
+              <div class="bar" style="height:62%;background:#3d8c1440;"></div>
+              <div class="bar" style="height:38%;background:#3d8c1440;"></div>
+              <div class="bar" style="height:75%;background:#3d8c14;"></div>
+              <div class="bar" style="height:55%;background:#3d8c1440;"></div>
+              <div class="bar" style="height:82%;background:#3d8c14;"></div>
+              <div class="bar" style="height:48%;background:#3d8c1440;"></div>
+              <div class="bar" style="height:90%;background:#3d8c14;"></div>
+              <div class="bar" style="height:60%;background:#1a56b040;"></div>
+              <div class="bar" style="height:70%;background:#1a56b0;"></div>
+              <div class="bar" style="height:52%;background:#1a56b040;"></div>
+              <div class="bar" style="height:85%;background:#1a56b0;"></div>
+              <div class="bar" style="height:65%;background:#3d8c1440;"></div>
+              <div class="bar" style="height:78%;background:#3d8c14;"></div>
+              <div class="bar" style="height:44%;background:#3d8c1440;"></div>
+            </div>
+          </div>
+          <div class="svc-box">
+            <h4>État des services</h4>
+            <div class="svc"><span class="svc-name">API NestJS</span><span class="svc-ok">✓ Actif</span></div>
+            <div class="svc"><span class="svc-name">MongoDB</span><span class="svc-ok">✓ Actif</span></div>
+            <div class="svc"><span class="svc-name">Elasticsearch</span><span class="svc-ok">✓ Actif</span></div>
+            <div class="svc"><span class="svc-name">MinIO</span><span class="svc-ok">✓ Actif</span></div>
+            <div class="svc"><span class="svc-name">Qdrant</span><span class="svc-ok">✓ Actif</span></div>
+            <div class="svc"><span class="svc-name">Chatbot IA</span><span class="svc-ok">✓ Actif</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag">KPIs + tendances</span><span class="tag">6 tuiles accès rapides</span><span class="tag">Graphique barres 30j</span>
+    <span class="tag">État services Docker</span><span class="tag">Activité récente</span><span class="tag">Sidebar navigation 9 items</span>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════════════ 04 ADMIN COLLECTIONS ══════════════════ -->
+<div class="page-hd"><h2>04 — Gestion des Collections</h2><span class="badge">Admin</span></div>
+<div class="container">
+  <div class="sh"><div class="sh-n">4</div><div><div class="sh-title">Interface admin — Collections numériques</div><div class="sh-sub">Sidebar dossiers · Grille de cards · Modales popup · Détail</div></div></div>
+  <div class="note"><strong>Activité réalisée</strong>Refonte complète de la gestion des collections : sidebar de dossiers groupés par type de média, grille/liste de cards avec hover overlays, modales popup (Escape + clic backdrop) pour l'ajout de collection et l'upload de médias, vue détail avec stats et galerie.</div>
+
+  <div class="screen" style="margin-bottom:14px;">
+    <div class="screen-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="screen-url">omvs-platform.org/admin/collections</div></div>
+    <div class="ac-wrap">
+      <div class="ac-side">
+        <div class="ac-side-hd">Dossiers</div>
+        <div class="folder active">📷 Photos <span class="fc">5</span></div>
+        <div class="folder">🎬 Vidéos <span class="fc">3</span></div>
+        <div class="folder">🎵 Audio <span class="fc">2</span></div>
+        <div class="folder">📄 Docs <span class="fc">4</span></div>
+        <div class="folder">🗺️ Cartes <span class="fc">2</span></div>
+        <div class="folder">📚 Livres <span class="fc">1</span></div>
+        <div class="folder">🎙️ Discours <span class="fc">3</span></div>
+      </div>
+      <div class="ac-main">
+        <div class="ac-toolbar">
+          <div class="ac-title">📷 Photos — 5 collections</div>
+          <div class="ac-actions"><div class="btn-add">+ Ajouter</div><div class="view-btn">⊞</div><div class="view-btn">☰</div></div>
+        </div>
+        <div class="ac-grid">
+          <div class="ac-card"><div class="ac-thumb" style="background:#3b82f615;">📷</div><div class="ac-info"><div class="ac-name">Barrages OMVS</div><div class="ac-cnt">128 médias</div></div></div>
+          <div class="ac-card"><div class="ac-thumb" style="background:#0ea5e915;">🌊</div><div class="ac-info"><div class="ac-name">Fleuve Sénégal</div><div class="ac-cnt">94 médias</div></div></div>
+          <div class="ac-card"><div class="ac-thumb" style="background:#16a34a15;">🌱</div><div class="ac-info"><div class="ac-name">Agriculture</div><div class="ac-cnt">67 médias</div></div></div>
+          <div class="ac-card"><div class="ac-thumb" style="background:#f59e0b15;">⚡</div><div class="ac-info"><div class="ac-name">Hydroélectricité</div><div class="ac-cnt">45 médias</div></div></div>
+          <div class="ac-card"><div class="ac-thumb" style="background:#6366f115;">🗺️</div><div class="ac-info"><div class="ac-name">Cartographies</div><div class="ac-cnt">33 médias</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale -->
+  <div style="font-size:12px;font-weight:800;color:#111;margin-bottom:8px;">Popup modale — Ajouter une collection</div>
+  <div class="screen modal-overlay">
+    <div class="modal-blur">Contenu de la page en arrière-plan — liste des collections — sidebar dossiers — toolbar…</div>
+    <div class="modal-centered">
+      <div class="modal-box">
+        <div class="modal-header"><div class="modal-title">Nouvelle collection</div><div class="modal-close">×</div></div>
+        <div class="modal-label">Nom de la collection</div>
+        <div class="modal-input">Ex: Photos du barrage de Manantali</div>
+        <div class="modal-label">Type de média</div>
+        <div class="modal-input">📷 Photo</div>
+        <div class="modal-label">Description (optionnel)</div>
+        <div class="modal-input">Archives photographiques des barrages…</div>
+        <div class="modal-btn">Créer la collection</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tags">
+    <span class="tag">Sidebar dossiers par type</span><span class="tag">Grid view / List view</span><span class="tag">Modal Escape + backdrop</span>
+    <span class="tag">Upload médias</span><span class="tag">Hover overlays</span><span class="tag">Lucide icons TYPE_META</span>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════════════ 05 CATALOGUE ══════════════════ -->
+<div class="page-hd"><h2>05 — Catalogue de documents</h2><span class="badge">Portail public</span></div>
+<div class="container">
+  <div class="sh"><div class="sh-n">5</div><div><div class="sh-title">Catalogue Elasticsearch — Recherche & filtres</div><div class="sh-sub">Filtres avancés · Plein texte · Fiche document · Téléchargement</div></div></div>
+  <div class="note"><strong>Activité réalisée</strong>Alignement du header "Catalogue de documents" avec la charte (icône BookOpen + même style que Collections Digitales). Interface de recherche avec filtres latéraux (type, pays membre, domaine) et résultats paginés depuis Elasticsearch. Fiche document avec sidebar et téléchargement PDF.</div>
+
+  <div class="screen">
+    <div class="screen-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><div class="screen-url">omvs-platform.org/catalogue</div></div>
+    <div style="background:#fff;border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;gap:8px;">
+      <span style="font-size:15px;">📚</span>
+      <span style="font-size:14px;font-weight:800;color:#111;">Catalogue de documents</span>
+    </div>
+    <div class="cat-wrap">
+      <div class="cat-side">
+        <div class="cat-hd">Filtres</div>
+        <div class="cat-sub">Type de document</div>
+        <div class="fi"><input type="checkbox" checked/> 📄 Rapport (4 231)</div>
+        <div class="fi"><input type="checkbox"/> 🎬 Vidéo (892)</div>
+        <div class="fi"><input type="checkbox"/> 📷 Photo (2 104)</div>
+        <div class="fi"><input type="checkbox"/> 🎵 Audio (341)</div>
+        <div class="cat-sub" style="margin-top:8px;">Pays membre</div>
+        <div class="fi"><input type="checkbox"/> 🇸🇳 Sénégal</div>
+        <div class="fi"><input type="checkbox"/> 🇲🇱 Mali</div>
+        <div class="fi"><input type="checkbox"/> 🇲🇷 Mauritanie</div>
+        <div class="fi"><input type="checkbox"/> 🇬🇳 Guinée</div>
+        <div class="cat-sub" style="margin-top:8px;">Domaine</div>
+        <div class="fi"><input type="checkbox"/> Hydrologie</div>
+        <div class="fi"><input type="checkbox"/> Énergie</div>
+        <div class="fi"><input type="checkbox"/> Gouvernance</div>
+      </div>
+      <div class="cat-results">
+        <div class="cat-toolbar"><div class="cat-count">4 231 résultats trouvés</div><div class="cat-sort">Trier par : Pertinence ▾</div></div>
+        <div class="doc-row"><div class="doc-icon">📄</div><div><div class="doc-title">Rapport hydrologique annuel 2024 — Fleuve Sénégal</div><div class="doc-meta">PDF · OMVS · 2024 · Hydrologie · <span class="doc-dl">⬇ Télécharger</span></div></div></div>
+        <div class="doc-row"><div class="doc-icon">📄</div><div><div class="doc-title">Décision du Conseil des Ministres — Session extraordinaire 2023</div><div class="doc-meta">PDF · OMVS · 2023 · Gouvernance · <span class="doc-dl">⬇ Télécharger</span></div></div></div>
+        <div class="doc-row"><div class="doc-icon">📄</div><div><div class="doc-title">Étude d'impact environnemental — Projet PGIRE Phase II</div><div class="doc-meta">PDF · OMVS · 2022 · Environnement · <span class="doc-dl">⬇ Télécharger</span></div></div></div>
+        <div class="doc-row"><div class="doc-icon">🗺️</div><div><div class="doc-title">Cartographie du bassin versant du fleuve Sénégal 2021</div><div class="doc-meta">PDF · OMVS · 2021 · Navigation · <span class="doc-dl">⬇ Télécharger</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag">Elasticsearch full-text</span><span class="tag">Filtres type/pays/domaine</span><span class="tag">Pagination</span>
+    <span class="tag">Téléchargement PDF</span><span class="tag">Header aligné max-w-7xl</span><span class="tag">Fallback WordPress</span>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════════════ 06 IDENTITÉ VISUELLE ══════════════════ -->
+<div class="page-hd"><h2>06 — Identité Visuelle OMVS</h2><span class="badge">Design</span></div>
+<div class="container">
+  <div class="sh"><div class="sh-n">6</div><div><div class="sh-title">Charte graphique — Couleurs, logo & typographie</div><div class="sh-sub">Palette extraite du logo officiel OMVS · Typographie Inter</div></div></div>
+  <div class="note"><strong>Activité réalisée</strong>Définition et application complète de la charte graphique OMVS : remplacement du vert générique par le vert logo (#3d8c14), intégration du vrai logo dans tous les composants (navbar, sidebar, login, footer), couleur bleu fleuve (#1a56b0) pour les chiffres clés, gradients subtils pour les sections de fond.</div>
+
+  <h3 style="font-size:13px;font-weight:800;margin-bottom:12px;color:#111;">Palette principale</h3>
+  <div class="swatch-row">
+    <div class="swatch"><div class="sw-c" style="background:#3d8c14;"></div><div class="sw-i"><div class="sw-n">Vert OMVS</div><div class="sw-h">#3d8c14</div></div></div>
+    <div class="swatch"><div class="sw-c" style="background:#2d6a0e;"></div><div class="sw-i"><div class="sw-n">Vert foncé</div><div class="sw-h">#2d6a0e</div></div></div>
+    <div class="swatch"><div class="sw-c" style="background:#edf7e4;border:1px solid #d1fae5;border-bottom:none;"></div><div class="sw-i"><div class="sw-n">Vert clair</div><div class="sw-h">#edf7e4</div></div></div>
+    <div class="swatch"><div class="sw-c" style="background:#1a56b0;"></div><div class="sw-i"><div class="sw-n">Bleu Fleuve</div><div class="sw-h">#1a56b0</div></div></div>
+    <div class="swatch"><div class="sw-c" style="background:#e8f0fb;border:1px solid #bfdbfe;border-bottom:none;"></div><div class="sw-i"><div class="sw-n">Bleu clair</div><div class="sw-h">#e8f0fb</div></div></div>
+  </div>
+
+  <h3 style="font-size:13px;font-weight:800;margin-bottom:12px;color:#111;">Gradients appliqués</h3>
+  <div class="two-col">
+    <div>
+      <div style="height:52px;border-radius:10px;background:linear-gradient(160deg,rgba(29,75,14,.9) 0%,rgba(26,86,176,.72) 100%);margin-bottom:6px;"></div>
+      <div style="font-size:9px;color:var(--gray);font-family:monospace;">Hero page d'accueil (photo + overlay)</div>
+    </div>
+    <div>
+      <div style="height:52px;border-radius:10px;background:linear-gradient(135deg,#5aaa1e 0%,#3d8c14 60%,#2d7010 100%);margin-bottom:6px;"></div>
+      <div style="font-size:9px;color:var(--gray);font-family:monospace;">Section "À propos" + pays membres</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:13px;font-weight:800;margin-bottom:12px;color:#111;">Points d'intégration du logo OMVS</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+      <div class="navbar" style="padding:9px 12px;"><div class="nav-logo"><div class="nav-logo-box">▣</div><span>OMVS</span></div></div>
+      <div style="padding:7px 12px;font-size:10px;color:var(--gray);">Navbar publique</div>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+      <div style="background:var(--green);padding:9px 12px;display:flex;align-items:center;gap:6px;"><div class="side-logo">▣</div><div><div class="side-text">OMVS</div><div class="side-sub">Documentaire</div></div></div>
+      <div style="padding:7px 12px;font-size:10px;color:var(--gray);">Sidebar admin</div>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+      <div style="background:var(--green);padding:9px 12px;display:flex;align-items:center;gap:7px;"><div style="width:26px;height:26px;background:rgba(255,255,255,.9);border-radius:6px;font-size:7px;font-weight:900;color:var(--green);display:flex;align-items:center;justify-content:center;">OMVS</div><div><div style="color:#fff;font-size:10px;font-weight:800;">OMVS</div><div style="color:rgba(255,255,255,.5);font-size:8px;">Plateforme</div></div></div>
+      <div style="padding:7px 12px;font-size:10px;color:var(--gray);">Page login (branding)</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:13px;font-weight:800;margin-bottom:12px;color:#111;">Typographie — Inter (Google Fonts)</h3>
+  <div style="border:1px solid var(--border);border-radius:12px;padding:16px 20px;">
+    <div style="font-size:28px;font-weight:900;color:#111;margin-bottom:6px;">Inter Black 900 — Titres & KPIs</div>
+    <div style="font-size:18px;font-weight:700;color:#111;margin-bottom:6px;">Inter Bold 700 — Sous-titres</div>
+    <div style="font-size:14px;font-weight:500;color:#374151;margin-bottom:6px;">Inter Medium 500 — Corps de texte</div>
+    <div style="font-size:12px;font-weight:400;color:#6b7280;">Inter Regular 400 — Descriptions et métadonnées</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="rep-footer">
+  <div class="lft">
+    <img src="rapport-jokko-logo.png" alt="Jokko" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+    <span class="fb" style="display:none;">Jokko</span>
+    <span>votre partenaire cloud</span>
+  </div>
+  <div class="rgt">Rapport d'activité — Plateforme Documentaire OMVS<br/>Développé par SEYDOUD · Juin 2026</div>
+</div>
+
+</body>
+</html>

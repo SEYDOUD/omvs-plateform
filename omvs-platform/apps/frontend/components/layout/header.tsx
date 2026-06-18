@@ -6,9 +6,10 @@ import { Bell, Search } from 'lucide-react';
 interface HeaderProps {
   title: string;
   subtitle?: string;
+  action?: React.ReactNode;
 }
 
-export function Header({ title, subtitle }: HeaderProps) {
+export function Header({ title, subtitle, action }: HeaderProps) {
   const { user } = useAuth();
 
   const roleBadge: Record<string, { label: string; class: string }> = {
@@ -27,6 +28,7 @@ export function Header({ title, subtitle }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-3">
+        {action && action}
         <button className="w-9 h-9 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
           <Search size={17} />
         </button>

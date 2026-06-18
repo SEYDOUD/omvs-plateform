@@ -10,14 +10,14 @@ const config: Config = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#1A5C34',
-          dark: '#0F3D22',
-          light: '#EBF5EF',
-          50:  '#f0f9f3',
-          100: '#d9f0e2',
-          600: '#1A5C34',
-          700: '#155029',
-          800: '#0F3D22',
+          DEFAULT: '#3d8c14',
+          dark: '#2d6a0e',
+          light: '#edf7e4',
+          50:  '#f2f9ec',
+          100: '#dff0c8',
+          600: '#3d8c14',
+          700: '#2d6a0e',
+          800: '#1f4c09',
         },
         accent: {
           DEFAULT: '#1558A8',

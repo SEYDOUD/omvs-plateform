@@ -20,6 +20,12 @@ volumes:
   prometheus-data:
   loki-data:
   portainer-data:
+  api-dist:
+  api-node-modules:
+  chatbot-dist:
+  chatbot-node-modules:
+  frontend-next:
+  frontend-node-modules:
 
 services:
 
@@ -39,8 +45,8 @@ services:
       WATCHPACK_POLLING: "true"
     volumes:
       - ./apps/frontend:/app
-      - /app/node_modules
-      - /app/.next
+      - frontend-node-modules:/app/node_modules
+      - frontend-next:/app/.next
     networks:
       - frontend
     depends_on:
@@ -60,8 +66,11 @@ services:
       NODE_ENV: development
     volumes:
       - ./apps/api:/app
-      - /app/node_modules
-      - /app/dist
+      - api-node-modules:/app/node_modules
+      - api-dist:/app/dist
+      # Dossier des dumps SQL WordPress, partagé avec le conteneur migration
+      # (./migration/data == /app/data côté migration, == /app/migration-data ici)
+      - ./migration/data:/app/migration-data
     networks:
       - frontend
       - data
@@ -84,8 +93,8 @@ services:
       NODE_ENV: development
     volumes:
       - ./apps/chatbot:/app
-      - /app/node_modules
-      - /app/dist
+      - chatbot-node-modules:/app/node_modules
+      - chatbot-dist:/app/dist
     networks:
       - frontend
       - data
@@ -244,6 +253,30 @@ services:
     command: -config.file=/etc/loki/config.yaml
     networks:
       - monitoring
+
+  # ── MIGRATION (daemon Redis listener) ────────────────────────────────
+  migration:
+    build:
+      context: ./migration
+      dockerfile: Dockerfile
+    container_name: omvs-migration-dev
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MOCK_TOTAL: "100"
+    volumes:
+      - ./migration:/app
+    networks:
+      - data
+      - storage
+    depends_on:
+      - mongodb
+      - elasticsearch
+      - qdrant
+      - redis
+      - minio
+    command: python server.py
 
   # ── PORTAINER ─────────────────────────────────────────────────────────
   portainer:

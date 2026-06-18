@@ -6,7 +6,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 import {
   LayoutDashboard, FileText, Grid, MessageSquare, Users,
-  Settings, BarChart2, BookOpen, Database, LogOut, HardDrive,
+  Settings, BookOpen, Database, LogOut, HardDrive, Search,
 } from 'lucide-react';
 
 interface NavItem {
@@ -17,7 +17,9 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
+  // Admin
   { href: '/admin/dashboard',  label: 'Tableau de bord', icon: LayoutDashboard, roles: ['ADMIN'] },
+  { href: '/catalogue',        label: 'Catalogue',        icon: Search,          roles: ['ADMIN', 'DOCUMENTALISTE', 'VISITEUR'] },
   { href: '/admin/documents',  label: 'Documents',        icon: FileText,        roles: ['ADMIN', 'DOCUMENTALISTE'] },
   { href: '/admin/collections',label: 'Collections',      icon: Grid,            roles: ['ADMIN', 'DOCUMENTALISTE'] },
   { href: '/admin/users',      label: 'Utilisateurs',     icon: Users,           roles: ['ADMIN'] },
@@ -28,6 +30,8 @@ const navItems: NavItem[] = [
   // Documentaliste
   { href: '/dashboard',        label: 'Mon espace',       icon: LayoutDashboard, roles: ['DOCUMENTALISTE'] },
   { href: '/dashboard/chatbot',label: 'Chatbot IA',       icon: MessageSquare,   roles: ['DOCUMENTALISTE'] },
+  // Visiteur
+  { href: '/dashboard',        label: 'Mon espace',       icon: LayoutDashboard, roles: ['VISITEUR'] },
 ];
 
 export function Sidebar() {
@@ -41,13 +45,11 @@ export function Sidebar() {
   return (
     <aside className="w-64 min-h-screen bg-primary-600 flex flex-col shrink-0">
       {/* Logo */}
-      <div className="px-6 py-5 border-b border-white/10">
+      <div className="px-5 py-5 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-white/15 rounded-lg flex items-center justify-center">
-            <span className="text-white font-black text-sm">OMVS</span>
-          </div>
+          <img src="/logo-omvs.jpg" alt="Logo OMVS" width={24} height={24} style={{ objectFit: 'contain', borderRadius: 5 }} />
           <div>
-            <div className="text-white font-bold text-sm leading-none">Plateforme</div>
+            <div className="text-white font-bold text-sm leading-none">OMVS</div>
             <div className="text-white/50 text-xs mt-0.5">Documentaire Unifiée</div>
           </div>
         </div>
